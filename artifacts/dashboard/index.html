@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedFlow Insight · 医疗大数据临床分析看板</title>
+<style>
+:root {
+  --navy-950: #071c33;
+  --navy-900: #0b2545;
+  --navy-800: #12395c;
+  --ink: #102a43;
+  --ink-soft: #334e68;
+  --muted: #627d98;
+  --line: #e2edf2;
+  --bg: #edf3f6;
+  --card: #ffffff;
+  --teal-800: #0b5e63;
+  --teal-700: #0f766e;
+  --teal-600: #0d9488;
+  --teal-500: #14b8a6;
+  --teal-100: #d9f3ef;
+  --teal-50: #effaf8;
+  --amber-600: #d97706;
+  --amber-500: #f59e0b;
+  --amber-100: #fef3c7;
+  --rose-600: #dc5a48;
+  --blue-600: #2563a6;
+  --blue-50: #eaf4fb;
+  --shadow: 0 14px 36px rgba(20, 64, 86, 0.08), 0 2px 6px rgba(20, 64, 86, 0.04);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 480px at 88% -8%, rgba(45, 212, 191, 0.12), transparent 62%),
+    var(--bg);
+  color: var(--ink);
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 34px 0 112px;
+  color: #fff;
+  background:
+    radial-gradient(700px 340px at 86% 0%, rgba(45, 212, 191, 0.30), transparent 68%),
+    radial-gradient(520px 300px at 8% 110%, rgba(56, 189, 248, 0.22), transparent 70%),
+    linear-gradient(128deg, #081f38 0%, #0c3350 48%, #0c4a55 100%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), transparent 92%);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -120px;
+  top: -150px;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  border: 1px solid rgba(153, 246, 228, 0.18);
+  box-shadow: 0 0 0 46px rgba(153, 246, 228, 0.04), 0 0 0 96px rgba(153, 246, 228, 0.03);
+}
+
+.hero .wrap { position: relative; z-index: 2; }
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.brand-mark {
+  width: 62px;
+  height: 62px;
+  flex: 0 0 62px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(140deg, #2dd4bf, #0d9488);
+  box-shadow: 0 10px 28px rgba(13, 148, 136, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.brand-text { flex: 1 1 auto; }
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  font-weight: 700;
+  color: #99f6e4;
+  margin-bottom: 3px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 33px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.hero-badges {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #d5faf3;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  backdrop-filter: blur(6px);
+}
+
+.hero-badge .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5eead4;
+  box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.16);
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin-top: 22px;
+  padding-left: 80px;
+  font-size: 12.5px;
+  color: #b9d7e3;
+}
+
+.hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+.hero-meta svg { opacity: 0.8; }
+.hero-meta b { color: #f0fbff; font-weight: 600; }
+
+/* ---------- KPI cards ---------- */
+.kpi-grid {
+  position: relative;
+  z-index: 3;
+  margin-top: -70px;
+  display: grid;
+  grid-template-columns: 1.36fr 1fr 1fr 1fr 1fr;
+  gap: 16px;
+}
+
+.kpi {
+  position: relative;
+  overflow: hidden;
+  min-height: 148px;
+  padding: 22px 22px 20px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid rgba(226, 237, 242, 0.9);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kpi.primary {
+  color: #fff;
+  border: none;
+  background:
+    radial-gradient(240px 170px at 100% 0%, rgba(94, 234, 212, 0.34), transparent 70%),
+    linear-gradient(140deg, #0b5e63 0%, #0d8a82 58%, #12a594 100%);
+  box-shadow: 0 18px 38px rgba(11, 94, 99, 0.32);
+}
+
+.kpi.primary::after {
+  content: "";
+  position: absolute;
+  right: -34px;
+  bottom: -52px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 24px solid rgba(255, 255, 255, 0.06);
+}
+
+.kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+.kpi-label {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.kpi.primary .kpi-label { color: #ccfbf1; }
+
+.kpi-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--teal-50);
+  color: var(--teal-700);
+}
+
+.kpi.primary .kpi-icon { background: rgba(255, 255, 255, 0.16); color: #fff; }
+.kpi:nth-child(3) .kpi-icon { background: #eef4ff; color: #3670d6; }
+.kpi:nth-child(4) .kpi-icon { background: #fff5e8; color: #c27016; }
+.kpi:nth-child(5) .kpi-icon { background: #eef7ff; color: #2878bd; }
+
+.kpi-value {
+  font-size: 32px;
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-top: 10px;
+}
+
+.kpi.primary .kpi-value { font-size: 37px; color: #fff; letter-spacing: -0.01em; }
+
+.kpi-note {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kpi.primary .kpi-note { color: #d3fbf4; }
+
+.trend-up {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0f766e;
+  background: var(--teal-100);
+}
+
+.kpi.primary .trend-up { background: rgba(255, 255, 255, 0.18); color: #fff; }
+.trend-warn { color: #b45309; background: var(--amber-100); }
+
+/* ---------- Sections / cards ---------- */
+.main { padding: 24px 0 34px; }
+
+.row {
+  display: grid;
+  gap: 22px;
+  margin-top: 22px;
+}
+
+.row.two { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); }
+.row.two-rev { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+.row + .row { margin-top: 22px; }
+
+.card {
+  background: var(--card);
+  border-radius: 22px;
+  border: 1px solid rgba(226, 237, 242, 0.95);
+  box-shadow: var(--shadow);
+  padding: 25px 28px 24px;
+  min-width: 0;
+  position: relative;
+}
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.card-title-wrap { display: flex; align-items: center; gap: 11px; }
+
+.title-icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  color: var(--teal-700);
+  background: linear-gradient(145deg, #e9faf7, #d5f3ee);
+}
+
+.title-icon.amber { color: #b45309; background: linear-gradient(145deg, #fff7e6, #ffedd0); }
+.title-icon.blue { color: #2468aa; background: linear-gradient(145deg, #edf6ff, #dbeeff); }
+
+.card h2 {
+  margin: 0;
+  font-size: 18.5px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.card-sub {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pill {
+  flex: 0 0 auto;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--teal-700);
+  background: var(--teal-50);
+  border: 1px solid #c9f0e9;
+  white-space: nowrap;
+}
+
+.pill.amber { color: #a15c0a; background: #fff8ec; border-color: #fbe3bc; }
+.pill.blue { color: #1d5f9e; background: #eff7ff; border-color: #cfe4f8; }
+.pill.gray { color: var(--muted); background: #f4f8fa; border-color: var(--line); }
+
+svg.chart { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* ---------- Monthly footer ---------- */
+.quarter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+  margin-top: 8px;
+}
+
+.quarter {
+  padding: 9px 8px 8px;
+  border-radius: 12px;
+  background: #f6fafb;
+  border: 1px solid #eaf2f5;
+  text-align: center;
+}
+
+.quarter .q-label { font-size: 11px; color: var(--muted); font-weight: 600; }
+.quarter .q-value { font-size: 15px; font-weight: 700; color: var(--ink); margin-top: 1px; }
+.quarter.hot { background: linear-gradient(160deg, #ecfaf7, #e2f6f2); border-color: #c8eee8; }
+
+.trend-stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed #dbe8ee;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.trend-stats b { color: var(--ink); font-weight: 700; }
+.trend-stats .accent { color: var(--teal-700); }
+
+/* ---------- Heatmap ---------- */
+.heatmap-card { padding-bottom: 20px; }
+.heat-legend {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.heat-scale {
+  width: 118px;
+  height: 9px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e8f5f3, #9adfd6, #3bb5ad, #0d7c78);
+}
+
+/* ---------- Hourly / age ---------- */
+.chart-footnote {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: #f6fafb;
+  border: 1px solid #eaf2f5;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.chart-footnote b { color: var(--teal-700); }
+.dot-amber { width: 7px; height: 7px; border-radius: 50%; background: var(--amber-500); flex: 0 0 7px; }
+.dot-teal { width: 7px; height: 7px; border-radius: 50%; background: var(--teal-500); flex: 0 0 7px; }
+
+.age-list { margin-top: 16px; display: flex; flex-direction: column; gap: 17px; }
+
+.age-row { display: grid; grid-template-columns: 148px 1fr 112px; gap: 12px; align-items: center; }
+
+.age-label { font-size: 13px; font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
+
+.age-track { height: 13px; border-radius: 999px; background: #edf3f6; overflow: hidden; }
+.age-fill { height: 100%; border-radius: 999px; min-width: 5px; }
+
+.age-value { text-align: right; white-space: nowrap; }
+.age-value b { font-size: 14px; color: var(--ink); font-weight: 700; }
+.age-value span { font-size: 11.5px; color: var(--muted); margin-left: 5px; }
+
+.mini-composition {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px dashed #dbe8ee;
+}
+
+.comp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  background: #f6fafb;
+  border: 1px solid #eaf2f5;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.comp-chip b { color: var(--ink-soft); font-weight: 700; }
+
+/* ---------- Quality / governance ---------- */
+.quality-card {
+  overflow: hidden;
+  background:
+    radial-gradient(640px 260px at 100% 0%, rgba(254, 243, 199, 0.42), transparent 72%),
+    #fff;
+}
+
+.quality-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 34px;
+  margin-top: 18px;
+}
+
+.subhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.subhead h3 { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--ink-soft); }
+.subhead span { font-size: 11.5px; color: var(--muted); }
+
+.funnel {
+  display: grid;
+  grid-template-columns: 1fr 26px 1fr 26px 1fr;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.stage {
+  padding: 15px 15px 13px;
+  border-radius: 15px;
+  min-width: 0;
+  position: relative;
+  border: 1px solid var(--line);
+  background: #f8fbfc;
+}
+
+.stage .s-label { font-size: 11.5px; color: var(--muted); font-weight: 600; letter-spacing: 0.02em; }
+.stage .s-value { font-size: 25px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; margin-top: 4px; color: var(--ink); }
+.stage .s-rate { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+.stage.dark {
+  color: #fff;
+  border: none;
+  background: linear-gradient(145deg, #0e2d4a, #134767);
+  box-shadow: 0 10px 22px rgba(14, 45, 74, 0.22);
+}
+
+.stage.dark .s-label { color: #b6d4e3; }
+.stage.dark .s-value { color: #fff; }
+.stage.dark .s-rate { color: #9ec6d8; }
+
+.stage.warm {
+  border-color: #bfece5;
+  background: linear-gradient(155deg, #f0fbf9, #dff6f1);
+}
+
+.stage.warm .s-value { color: var(--teal-800); }
+.stage.warm .s-label { color: #357f7d; }
+.stage.warm .s-rate { color: #468d8a; }
+
+.funnel-arrow {
+  display: grid;
+  place-items: center;
+  color: #9ab7c5;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.loss-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.loss-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: #fffaf2;
+  border: 1px solid #fbe7c8;
+  min-width: 0;
+}
+
+.loss-pill.business { background: #f3f8fd; border-color: #d9e9f7; }
+
+.loss-icon {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  font-weight: 800;
+  font-size: 14px;
+  color: #b45309;
+  background: #ffedcf;
+}
+
+.loss-pill.business .loss-icon { color: #2367a1; background: #dcecfa; }
+
+.loss-text { min-width: 0; }
+.loss-title { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
+.loss-title b { font-size: 14.5px; color: #9a4d06; margin: 0 2px; }
+.loss-pill.business .loss-title b { color: #1b5d94; }
+.loss-detail { font-size: 11px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.reject-list { display: flex; flex-direction: column; gap: 9px; margin-top: 2px; }
+
+.reject-row {
+  display: grid;
+  grid-template-columns: 38px 122px 1fr 76px;
+  align-items: center;
+  gap: 8px;
+}
+
+.reject-code {
+  display: inline-grid;
+  place-items: center;
+  height: 22px;
+  border-radius: 7px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #9a4d06;
+  background: #fff1d9;
+  letter-spacing: 0.02em;
+}
+
+.reject-name { font-size: 12px; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reject-track { height: 8px; border-radius: 999px; background: #f4efe6; overflow: hidden; }
+.reject-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #f6b34b, #ef8e3c); min-width: 2px; }
+.reject-value { text-align: right; font-size: 12px; color: var(--ink); font-weight: 700; white-space: nowrap; }
+.reject-value span { font-weight: 500; color: var(--muted); font-size: 11px; margin-left: 3px; }
+
+.soft-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px dashed #dbe8ee;
+}
+
+.soft-title { font-size: 12px; font-weight: 700; color: var(--ink-soft); margin-right: 3px; }
+
+.soft-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  background: #f6fafb;
+  border: 1px solid #e8f1f4;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+.soft-chip b { color: var(--teal-700); font-weight: 700; }
+
+.check-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 13px;
+  font-size: 11.5px;
+  color: #3d6d72;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.check-mark {
+  width: 17px;
+  height: 17px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #d9f5ef;
+  color: #0d7a70;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* ---------- Detail table ---------- */
+.table-card { padding-bottom: 15px; }
+
+.table-scroll { overflow-x: auto; margin-top: 8px; }
+
+table.detail {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+.detail thead th {
+  padding: 11px 14px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: left;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--line);
+  background: #f8fbfc;
+  white-space: nowrap;
+}
+
+.detail thead th:first-child { border-top-left-radius: 11px; }
+.detail thead th:last-child { border-top-right-radius: 11px; }
+.detail thead th.num, .detail tbody td.num, .detail tfoot td.num { text-align: right; }
+
+.detail tbody td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #eef4f7;
+  color: var(--ink-soft);
+  vertical-align: middle;
+}
+
+.detail tbody tr:hover td { background: #f8fcfc; }
+
+.rank {
+  width: 27px;
+  height: 27px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #f0f5f8;
+  color: var(--ink-soft);
+  font-weight: 700;
+  font-size: 11.5px;
+}
+
+.rank.top1 { color: #fff; background: linear-gradient(140deg, #0d9488, #0f766e); box-shadow: 0 4px 10px rgba(13, 148, 136, 0.25); }
+.rank.top2 { color: #fff; background: linear-gradient(140deg, #2e9fb5, #237f9d); }
+.rank.top3 { color: #fff; background: linear-gradient(140deg, #4b91c9, #3674ac); }
+
+.dept-name { font-weight: 700; color: var(--ink); }
+
+.visit-cell { display: inline-flex; align-items: center; gap: 10px; justify-content: flex-end; }
+.visit-cell b { font-weight: 700; color: var(--ink); min-width: 66px; text-align: right; }
+.visit-mini { width: 86px; height: 7px; border-radius: 999px; background: #e8f1f4; overflow: hidden; }
+.visit-mini i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0f766e, #2dd4bf); }
+
+.share { color: var(--teal-700); font-weight: 700; }
+.peak-month { display: inline-block; padding: 2px 8px; border-radius: 7px; background: #eff9f7; color: #176b65; font-size: 11.5px; font-weight: 700; }
+.peak-note { color: var(--muted); font-size: 11.5px; margin-left: 6px; }
+
+.detail tfoot td {
+  padding: 12px 14px;
+  border-top: 1px solid #dce9ee;
+  background: #f8fbfc;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 12.5px;
+}
+
+.detail tfoot td:first-child { border-bottom-left-radius: 11px; }
+.detail tfoot td:last-child { border-bottom-right-radius: 11px; }
+
+.table-note { margin-top: 10px; font-size: 11.5px; color: var(--muted); }
+
+/* ---------- Footer ---------- */
+.footer {
+  margin-top: 22px;
+  padding: 24px 28px;
+  border-radius: 22px;
+  color: #c7dce8;
+  background:
+    radial-gradient(600px 240px at 100% 0%, rgba(45, 212, 191, 0.17), transparent 68%),
+    linear-gradient(135deg, #0a2138, #0c3349);
+  box-shadow: 0 16px 34px rgba(10, 33, 56, 0.18);
+}
+
+.footer-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.footer-brand { display: flex; align-items: center; gap: 11px; color: #fff; font-weight: 700; font-size: 15px; }
+.footer-brand .brand-mark { width: 34px; height: 34px; flex-basis: 34px; border-radius: 10px; box-shadow: none; }
+.footer-brand small { font-weight: 500; color: #9cc4d5; margin-left: 4px; font-size: 12px; }
+.footer-version { font-size: 11.5px; color: #9fc4d3; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.05); }
+
+.footer-rule { height: 1px; background: rgba(255, 255, 255, 0.09); margin: 15px 0 13px; }
+.footer p { margin: 5px 0; font-size: 11.5px; line-height: 1.75; color: #a9c6d4; }
+.footer p b { color: #d8eff4; font-weight: 600; }
+.footer .warn { color: #fcd9a0; }
+
+.page-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px 4px 0;
+  font-size: 11px;
+  color: #7b96a8;
+}
+
+@media (max-width: 1180px) {
+  .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+  .kpi.primary { grid-column: span 1; }
+  .row.two, .row.two-rev { grid-template-columns: 1fr; }
+  .quality-top { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+  .hero-badges { display: none; }
+  .hero-meta { padding-left: 0; }
+  .funnel { grid-template-columns: 1fr; }
+  .funnel-arrow { transform: rotate(90deg); height: 18px; }
+  .loss-row { grid-template-columns: 1fr; }
+  .age-row { grid-template-columns: 118px 1fr 100px; }
+}
+
+@media print {
+  body { background: #edf3f6; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .card, .kpi, .footer { break-inside: avoid; }
+  .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand-row">
+      <div class="brand-mark"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M2 18h7l3-8 5.6 16 3.4-8h11" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.5" cy="8" r="2.2" fill="#ccfbf1"/></svg></div>
+      <div class="brand-text">
+        <div class="eyebrow">MEDFLOW INSIGHT · CLINICAL ANALYTICS</div>
+        <h1>医疗大数据临床分析看板</h1>
+      </div>
+      <div class="hero-badges">
+        <span class="hero-badge"><span class="dot"></span>合成数据 · 教学实训</span>
+        <span class="hero-badge">题号 04 · 科室就诊量分析</span>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>观察窗 <b>2025-01-01 至 2025-12-31</b></span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12h4.2l2.2-7 4.1 14 2.2-7h4.3"/></svg>口径 <b>完成就诊 · 按 visit_id 去重</b></span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 19 5.8v5.7c0 4.5-2.8 7.9-7 9.7-4.2-1.8-7-5.2-7-9.7V5.8z"/><path d="m8.5 11.8 2.3 2.3 4.7-5"/></svg>数据源 <b>MedFlow Synth v1 · seed 20251012</b></span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.8"/><path d="M12 7.2V12l3.2 2"/></svg>数仓构建 <b>2026-12-27 19:22:00</b></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap main">
+  <section class="kpi-grid" aria-label="关键指标"><article class="kpi primary"><div class="kpi-top"><span class="kpi-label">完成就诊人次</span><span class="kpi-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12h4.2l2.2-7 4.1 14 2.2-7h4.3"/></svg></span></div><div class="kpi-value">913,854</div><div class="kpi-note"><span class="trend-up">占原始 91.39%</span> 已完成口径 · 已去重</div></article><article class="kpi"><div class="kpi-top"><span class="kpi-label">覆盖临床科室</span><span class="kpi-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5V21"/><path d="M9 21v-4.5h6V21M12 8v6M9 11h6M2.5 21h19"/></svg></span></div><div class="kpi-value">12</div><div class="kpi-note">个科室均有完成记录 · 12 个规范科室</div></article><article class="kpi"><div class="kpi-top"><span class="kpi-label">日均就诊量</span><span class="kpi-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span></div><div class="kpi-value">2,503.7</div><div class="kpi-note">按 365 个活跃日摊平 · 人次/日</div></article><article class="kpi"><div class="kpi-top"><span class="kpi-label">次均费用</span><span class="kpi-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.8"/><path d="M8.8 8.2 12 12l3.2-3.8M8.5 12.3h7M8.5 15.2h7M12 12v5.2"/></svg></span></div><div class="kpi-value">¥322.44</div><div class="kpi-note">完成就诊均值 · 总收入 ¥294,658,543.51</div></article><article class="kpi"><div class="kpi-top"><span class="kpi-label">技术清洗通过率</span><span class="kpi-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 19 5.8v5.7c0 4.5-2.8 7.9-7 9.7-4.2-1.8-7-5.2-7-9.7V5.8z"/><path d="m8.5 11.8 2.3 2.3 4.7-5"/></svg></span></div><div class="kpi-value">97.25%</div><div class="kpi-note"><span class="trend-up trend-warn">隔离 27,512 行</span> 拒绝率 2.75%</div></article></section>
+
+  <section class="row two" aria-label="核心就诊量分析">
+    <article class="card">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="title-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20V11M12 20V5M19.5 20v-6.5"/></svg></span>
+          <div><h2>科室就诊量排行</h2><div class="card-sub">按已完成就诊人次降序 · 共 12 个临床科室</div></div>
+        </div>
+        <span class="pill">核心指标 · 验收口径</span>
+      </div>
+      <svg class="chart" viewBox="0 0 700 492" role="img" aria-label="各科室完成就诊量排行"><defs><linearGradient id="deptBar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b7c77"/><stop offset="0.55" stop-color="#12a399"/><stop offset="1" stop-color="#4ed3c2"/></linearGradient></defs><g><title>呼吸内科：107,239 人次，占 11.73%</title><text x="12" y="32.0" font-size="11" font-weight="700" fill="#8aa2b4" letter-spacing="0.03em">01</text><text x="38" y="33.0" font-size="14.5" font-weight="600" fill="#17324a">呼吸内科</text><rect x="150" y="20.0" width="360" height="16" rx="8" fill="#edf4f6"/><rect x="150" y="20.0" width="360.00" height="16" rx="8" fill="url(#deptBar)" fill-opacity="0.98"/><text x="596" y="33.0" font-size="15.5" font-weight="700" fill="#102a43" text-anchor="end">107,239</text><text x="696" y="33.0" font-size="12" font-weight="600" fill="#6b8499" text-anchor="end">11.73%</text></g><g><title>心血管内科：96,989 人次，占 10.61%</title><text x="12" y="72.0" font-size="11" font-weight="700" fill="#8aa2b4" letter-spacing="0.03em">02</text><text x="38" y="73.0" font-size="14.5" font-weight="600" fill="#17324a">心血管内科</text><rect x="150" y="60.0" width="360" height="16" rx="8" fill="#edf4f6"/><rect x="150" y="60.0" width="325.59" height="16" rx="8" fill="url(#deptBar)" fill-opacity="0.96"/><text x="596" y="73.0" font-size="15.5" font-weight="700" fill="#102a43" text-anchor="end">96,989</text><text x="696" y="73.0" font-size="12" font-weight="600" fill="#6b8499" text-anchor="end">10.61%</text></g><g><title>儿科：93,762 人次，占 10.26%</title><text x="12" y="112.0" font-size="11" font-weight="700" fill="#8aa2b4" letter-spacing="0.03em">03</text><text x="38" y="113.0" font-size="14.5" font-weight="600" fill="#17324a">儿科</text><rect x="150" y="100.0" width="360" height="16" rx="8" fill="#edf4f6"/><rect x="150" y="100.0" width="314.76" height="16" rx="8" fill="url(#deptBar)" fill-opacity="0.94"/><text x="596" y="113.0" font-size="15.5" font-weight="700" fill="#102a43" text-anchor="end">93,762</text><text x="696" y="113.0" font-size="12" font-weight="600" fill="#6b8499" text-anchor="end">10.26%</text></g><g><title>消化内科：85,532 人次，占 9.36%</title><text x="12" y="152.0" font-size="11" font-weight="700" fill="#8aa2b4" letter-spacing="0.03em">04</text><text x="38" y="153.0" font-size="14.5" font-weight="600" fill="#17324a">消化内科</text><rect x="150" y="140.0" width="360" height="16" rx="8" fill="#edf4f6"/><rect x="150" y="140.0" width="287.13" height="16" rx="8" fill="url(#deptBar)" fill-opacity="0.91"/><text x="596" y="153.0" font-size="15.5" font-weight="700" fill="#102a43" text-anchor="end">85,532</text><text x="696" y="153.0" font-size="12" font-weight="600" fill="#6b8499" text-anchor="end">9.36%</text></g><g><title>骨科：76,934 人次，占 8.42%</title><text x="12" y="192.0" font-size="11" font-weight="700" fill="#8aa2b4" letter-spacing="0.03em">05</text><text x="38" y="193.0" font-size="14.5" font-weight="600" fill="#17324a">骨科</text><rect x="150" y="180.0" width="360" height="16" rx="8" fill="#edf4f6"/><rect x="150" y="180.0" width="258.27" height="16" rx="8" fill="url(#deptBar)" fill-opacity="0.89"/><text x="596" y="193.0" font-size="15.5" font-weight="700" fill="#102a43" text-anchor="end">76,934</text><text x="696" y="193.0" font-size="12" font-weight="600" fill="#6b8499" text-anchor="end">8.42%</text></g><g><title>妇产科：71,762 人次，占 7.85%</title><text x="12" y="232.0" font-size="11" font-weight="700" fill="#8aa2b4" letter-spacing="0.03em">06</text><text x="38" y="233.0" font-size="14.5" font-weight="600" fill="#17324a">妇产科</text><rect x="150" y="220.0" width="360" height="16" rx="8" fill="#edf4f6"/><rect x="150" y="220.0" width="240.90" height="16" rx="8" fill="url(#deptBar)" fill-opacity="0.87"/><text x="596" y="233.0" font-size="15.5" font-weight="700" fill="#102a43" text-anchor="end">71,762</text><text x="696" y="233.0" font-size="12" font-weight="600" fill="#6b8499" text-anchor="end">7.85%</text></g><g><title>神经内科：71,667 人次，占 7.84%</title><text x="12" y="272.0" font-size="11" font-weight="700" fill="#8aa2b4" letter-spacing="0.03em">07</text><text x="38" y="273.0" font-size="14.5" font-weight="600" fill="#17324a">神经内科</text><rect x="150" y="260.0" width="360" height="16" rx="8" fill="#edf4f6"/><rect x="150" y="260.0" width="240.59" height="16" rx="8" fill="url(#deptBar)" fill-opacity="0.85"/><text x="596" y="273.0" font-size="15.5" font-weight="700" fill="#102a43" text-anchor="end">71,667</text><text x="696" y="273.0" font-size="12" font-weight="600" fill="#6b8499" text-anchor="end">7.84%</text></g><g><title>内分泌科：67,170 人次，占 7.35%</title><text x="12" y="312.0" font-size="11" font-weight="700" fill="#8aa2b4" letter-spacing="0.03em">08</text><text x="38" y="313.0" font-size="14.5" font-weight="600" fill="#17324a">内分泌科</text><rect x="150" y="300.0" width="360" height="16" rx="8" fill="#edf4f6"/><rect x="150" y="300.0" width="225.49" height="16" rx="8" fill="url(#deptBar)" fill-opacity="0.83"/><text x="596" y="313.0" font-size="15.5" font-weight="700" fill="#102a43" text-anchor="end">67,170</text><text x="696" y="313.0" font-size="12" font-weight="600" fill="#6b8499" text-anchor="end">7.35%</text></g><g><title>皮肤科：65,192 人次，占 7.13%</title><text x="12" y="352.0" font-size="11" font-weight="700" fill="#8aa2b4" letter-spacing="0.03em">09</text><text x="38" y="353.0" font-size="14.5" font-weight="600" fill="#17324a">皮肤科</text><rect x="150" y="340.0" width="360" height="16" rx="8" fill="#edf4f6"/><rect x="150" y="340.0" width="218.85" height="16" rx="8" fill="url(#deptBar)" fill-opacity="0.80"/><text x="596" y="353.0" font-size="15.5" font-weight="700" fill="#102a43" text-anchor="end">65,192</text><text x="696" y="353.0" font-size="12" font-weight="600" fill="#6b8499" text-anchor="end">7.13%</text></g><g><title>普通外科：62,869 人次，占 6.88%</title><text x="12" y="392.0" font-size="11" font-weight="700" fill="#8aa2b4" letter-spacing="0.03em">10</text><text x="38" y="393.0" font-size="14.5" font-weight="600" fill="#17324a">普通外科</text><rect x="150" y="380.0" width="360" height="16" rx="8" fill="#edf4f6"/><rect x="150" y="380.0" width="211.05" height="16" rx="8" fill="url(#deptBar)" fill-opacity="0.78"/><text x="596" y="393.0" font-size="15.5" font-weight="700" fill="#102a43" text-anchor="end">62,869</text><text x="696" y="393.0" font-size="12" font-weight="600" fill="#6b8499" text-anchor="end">6.88%</text></g><g><title>眼科：60,052 人次，占 6.57%</title><text x="12" y="432.0" font-size="11" font-weight="700" fill="#8aa2b4" letter-spacing="0.03em">11</text><text x="38" y="433.0" font-size="14.5" font-weight="600" fill="#17324a">眼科</text><rect x="150" y="420.0" width="360" height="16" rx="8" fill="#edf4f6"/><rect x="150" y="420.0" width="201.59" height="16" rx="8" fill="url(#deptBar)" fill-opacity="0.76"/><text x="596" y="433.0" font-size="15.5" font-weight="700" fill="#102a43" text-anchor="end">60,052</text><text x="696" y="433.0" font-size="12" font-weight="600" fill="#6b8499" text-anchor="end">6.57%</text></g><g><title>耳鼻喉科：54,686 人次，占 5.98%</title><text x="12" y="472.0" font-size="11" font-weight="700" fill="#8aa2b4" letter-spacing="0.03em">12</text><text x="38" y="473.0" font-size="14.5" font-weight="600" fill="#17324a">耳鼻喉科</text><rect x="150" y="460.0" width="360" height="16" rx="8" fill="#edf4f6"/><rect x="150" y="460.0" width="183.58" height="16" rx="8" fill="url(#deptBar)" fill-opacity="0.74"/><text x="596" y="473.0" font-size="15.5" font-weight="700" fill="#102a43" text-anchor="end">54,686</text><text x="696" y="473.0" font-size="12" font-weight="600" fill="#6b8499" text-anchor="end">5.98%</text></g></svg>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="title-icon blue"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 5.7-5.7 3.8 3.8 7.4-8"/><path d="M14.3 7h5.6v5.6"/></svg></span>
+          <div><h2>月度就诊趋势</h2><div class="card-sub">2025 年逐月完成就诊人次 · 冬春高位、夏季回落</div></div>
+        </div>
+        <span class="pill blue">趋势</span>
+      </div>
+      <svg class="chart" viewBox="0 0 580 334" role="img" aria-label="月度完成就诊量趋势"><defs><linearGradient id="areaTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14b8a6" stop-opacity="0.30"/><stop offset="1" stop-color="#14b8a6" stop-opacity="0.015"/></linearGradient><linearGradient id="lineTeal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b7c77"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><line x1="54" y1="296.00" x2="548" y2="296.00" stroke="#e7eff3" stroke-width="1"/><text x="44" y="300.00" font-size="10.5" fill="#7b95a8" text-anchor="end">0</text><line x1="54" y1="231.50" x2="548" y2="231.50" stroke="#e7eff3" stroke-width="1"/><text x="44" y="235.50" font-size="10.5" fill="#7b95a8" text-anchor="end">2.5万</text><line x1="54" y1="167.00" x2="548" y2="167.00" stroke="#e7eff3" stroke-width="1"/><text x="44" y="171.00" font-size="10.5" fill="#7b95a8" text-anchor="end">5万</text><line x1="54" y1="102.50" x2="548" y2="102.50" stroke="#e7eff3" stroke-width="1"/><text x="44" y="106.50" font-size="10.5" fill="#7b95a8" text-anchor="end">7.5万</text><line x1="54" y1="38.00" x2="548" y2="38.00" stroke="#e7eff3" stroke-width="1"/><text x="44" y="42.00" font-size="10.5" fill="#7b95a8" text-anchor="end">10万</text><path d="M 54.00 76.11 C 61.48 82.01, 83.94 107.49, 98.91 111.51 C 113.88 115.54, 128.85 101.51, 143.82 100.24 C 158.79 98.97, 173.76 102.73, 188.73 103.87 C 203.70 105.01, 218.67 104.28, 233.64 107.08 C 248.61 109.88, 263.58 120.44, 278.55 120.69 C 293.52 120.94, 308.48 110.46, 323.45 108.56 C 338.42 106.66, 353.39 110.26, 368.36 109.28 C 383.33 108.31, 398.30 105.58, 413.27 102.72 C 428.24 99.87, 443.21 93.21, 458.18 92.16 C 473.15 91.11, 488.12 100.85, 503.09 96.43 C 518.06 92.00, 540.52 70.74, 548.00 65.60 L 548.00 296.00 L 54.00 296.00 Z" fill="url(#areaTeal)"/><path d="M 54.00 76.11 C 61.48 82.01, 83.94 107.49, 98.91 111.51 C 113.88 115.54, 128.85 101.51, 143.82 100.24 C 158.79 98.97, 173.76 102.73, 188.73 103.87 C 203.70 105.01, 218.67 104.28, 233.64 107.08 C 248.61 109.88, 263.58 120.44, 278.55 120.69 C 293.52 120.94, 308.48 110.46, 323.45 108.56 C 338.42 106.66, 353.39 110.26, 368.36 109.28 C 383.33 108.31, 398.30 105.58, 413.27 102.72 C 428.24 99.87, 443.21 93.21, 458.18 92.16 C 473.15 91.11, 488.12 100.85, 503.09 96.43 C 518.06 92.00, 540.52 70.74, 548.00 65.60" fill="none" stroke="url(#lineTeal)" stroke-width="3.2" stroke-linecap="round"/><g><title>1月：85,230 人次</title><circle cx="54.00" cy="76.11" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.4"/><text x="54.00" y="63.11" font-size="10.5" font-weight="600" fill="#5d7a8e" text-anchor="middle">8.5万</text><text x="54.00" y="321" font-size="11.5" font-weight="500" fill="#6b8499" text-anchor="middle">1月</text></g><g><title>2月：71,506 人次</title><circle cx="98.91" cy="111.51" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.4"/><text x="98.91" y="98.51" font-size="10.5" font-weight="600" fill="#5d7a8e" text-anchor="middle">7.2万</text><text x="98.91" y="321" font-size="11.5" font-weight="500" fill="#6b8499" text-anchor="middle">2月</text></g><g><title>3月：75,876 人次</title><circle cx="143.82" cy="100.24" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.4"/><text x="143.82" y="87.24" font-size="10.5" font-weight="600" fill="#5d7a8e" text-anchor="middle">7.6万</text><text x="143.82" y="321" font-size="11.5" font-weight="500" fill="#6b8499" text-anchor="middle">3月</text></g><g><title>4月：74,468 人次</title><circle cx="188.73" cy="103.87" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.4"/><text x="188.73" y="90.87" font-size="10.5" font-weight="600" fill="#5d7a8e" text-anchor="middle">7.4万</text><text x="188.73" y="321" font-size="11.5" font-weight="500" fill="#6b8499" text-anchor="middle">4月</text></g><g><title>5月：73,225 人次</title><circle cx="233.64" cy="107.08" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.4"/><text x="233.64" y="94.08" font-size="10.5" font-weight="600" fill="#5d7a8e" text-anchor="middle">7.3万</text><text x="233.64" y="321" font-size="11.5" font-weight="500" fill="#6b8499" text-anchor="middle">5月</text></g><g><title>6月：67,950 人次</title><circle cx="278.55" cy="120.69" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.4"/><text x="278.55" y="107.69" font-size="10.5" font-weight="600" fill="#5d7a8e" text-anchor="middle">6.8万</text><text x="278.55" y="321" font-size="11.5" font-weight="500" fill="#6b8499" text-anchor="middle">6月</text></g><g><title>7月：72,652 人次</title><circle cx="323.45" cy="108.56" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.4"/><text x="323.45" y="95.56" font-size="10.5" font-weight="600" fill="#5d7a8e" text-anchor="middle">7.3万</text><text x="323.45" y="321" font-size="11.5" font-weight="500" fill="#6b8499" text-anchor="middle">7月</text></g><g><title>8月：72,371 人次</title><circle cx="368.36" cy="109.28" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.4"/><text x="368.36" y="96.28" font-size="10.5" font-weight="600" fill="#5d7a8e" text-anchor="middle">7.2万</text><text x="368.36" y="321" font-size="11.5" font-weight="500" fill="#6b8499" text-anchor="middle">8月</text></g><g><title>9月：74,913 人次</title><circle cx="413.27" cy="102.72" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.4"/><text x="413.27" y="89.72" font-size="10.5" font-weight="600" fill="#5d7a8e" text-anchor="middle">7.5万</text><text x="413.27" y="321" font-size="11.5" font-weight="500" fill="#6b8499" text-anchor="middle">9月</text></g><g><title>10月：79,007 人次</title><circle cx="458.18" cy="92.16" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.4"/><text x="458.18" y="79.16" font-size="10.5" font-weight="600" fill="#5d7a8e" text-anchor="middle">7.9万</text><text x="458.18" y="321" font-size="11.5" font-weight="500" fill="#6b8499" text-anchor="middle">10月</text></g><g><title>11月：77,354 人次</title><circle cx="503.09" cy="96.43" r="4.2" fill="#ffffff" stroke="#0d9488" stroke-width="2.4"/><text x="503.09" y="83.43" font-size="10.5" font-weight="600" fill="#5d7a8e" text-anchor="middle">7.7万</text><text x="503.09" y="321" font-size="11.5" font-weight="500" fill="#6b8499" text-anchor="middle">11月</text></g><g><title>12月：89,302 人次</title><circle cx="548.00" cy="65.60" r="5.6" fill="#f59e0b" stroke="#ffffff" stroke-width="2.4"/><text x="548.00" y="52.60" font-size="10.5" font-weight="700" fill="#0b6b65" text-anchor="middle">8.9万</text><text x="548.00" y="321" font-size="11.5" font-weight="700" fill="#0b6b65" text-anchor="middle">12月</text></g></svg>
+      <div class="quarter-grid"><div class="quarter"><div class="q-label">Q1 季度</div><div class="q-value">232,612</div></div><div class="quarter"><div class="q-label">Q2 季度</div><div class="q-value">215,643</div></div><div class="quarter"><div class="q-label">Q3 季度</div><div class="q-value">219,936</div></div><div class="quarter hot"><div class="q-label">Q4 季度</div><div class="q-value">245,663</div></div></div><div class="trend-stats"><span>最高月 <b class="accent">12月 · 89,302</b></span><span>最低月 <b>6月 · 67,950</b></span><span>峰谷差 <b>+31.4%</b></span></div>
+    </article>
+  </section>
+
+  <section class="row" aria-label="科室月份热力分析">
+    <article class="card heatmap-card">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="title-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></span>
+          <div><h2>科室 × 月份 就诊量热力图</h2><div class="card-sub">每格为该科室当月完成就诊人次；颜色越深表示量越高，可定位季节性高峰</div></div>
+        </div>
+        <div class="heat-legend"><span>较低</span><span class="heat-scale"></span><span>较高</span></div>
+      </div>
+      <svg class="chart" viewBox="0 0 1280 470" role="img" aria-label="科室与月份就诊量热力图"><text x="152.0" y="24" font-size="12" font-weight="600" fill="#6b8499" text-anchor="middle">1月</text><text x="242.0" y="24" font-size="12" font-weight="600" fill="#6b8499" text-anchor="middle">2月</text><text x="332.0" y="24" font-size="12" font-weight="600" fill="#6b8499" text-anchor="middle">3月</text><text x="422.0" y="24" font-size="12" font-weight="600" fill="#6b8499" text-anchor="middle">4月</text><text x="512.0" y="24" font-size="12" font-weight="600" fill="#6b8499" text-anchor="middle">5月</text><text x="602.0" y="24" font-size="12" font-weight="600" fill="#6b8499" text-anchor="middle">6月</text><text x="692.0" y="24" font-size="12" font-weight="600" fill="#6b8499" text-anchor="middle">7月</text><text x="782.0" y="24" font-size="12" font-weight="600" fill="#6b8499" text-anchor="middle">8月</text><text x="872.0" y="24" font-size="12" font-weight="600" fill="#6b8499" text-anchor="middle">9月</text><text x="962.0" y="24" font-size="12" font-weight="600" fill="#6b8499" text-anchor="middle">10月</text><text x="1052.0" y="24" font-size="12" font-weight="600" fill="#6b8499" text-anchor="middle">11月</text><text x="1142.0" y="24" font-size="12" font-weight="600" fill="#6b8499" text-anchor="middle">12月</text><text x="1234" y="24" font-size="11.5" font-weight="700" fill="#6b8499" text-anchor="middle">科室合计</text><text x="4" y="60.0" font-size="13.5" font-weight="600" fill="#1f3b53">呼吸内科</text><g><title>呼吸内科 · 1月：12,777 人次</title><rect x="110" y="42" width="84" height="27" rx="8" fill="rgb(14,125,121)"/><text x="152.0" y="60.0" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">12,777</text></g><g><title>呼吸内科 · 2月：10,093 人次</title><rect x="200" y="42" width="84" height="27" rx="8" fill="rgb(79,161,157)"/><text x="242.0" y="60.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">10,093</text></g><g><title>呼吸内科 · 3月：9,627 人次</title><rect x="290" y="42" width="84" height="27" rx="8" fill="rgb(91,167,164)"/><text x="332.0" y="60.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">9,627</text></g><g><title>呼吸内科 · 4月：8,291 人次</title><rect x="380" y="42" width="84" height="27" rx="8" fill="rgb(123,185,182)"/><text x="422.0" y="60.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">8,291</text></g><g><title>呼吸内科 · 5月：7,235 人次</title><rect x="470" y="42" width="84" height="27" rx="8" fill="rgb(149,199,196)"/><text x="512.0" y="60.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">7,235</text></g><g><title>呼吸内科 · 6月：6,037 人次</title><rect x="560" y="42" width="84" height="27" rx="8" fill="rgb(178,215,213)"/><text x="602.0" y="60.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,037</text></g><g><title>呼吸内科 · 7月：6,421 人次</title><rect x="650" y="42" width="84" height="27" rx="8" fill="rgb(168,210,207)"/><text x="692.0" y="60.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,421</text></g><g><title>呼吸内科 · 8月：6,678 人次</title><rect x="740" y="42" width="84" height="27" rx="8" fill="rgb(162,206,204)"/><text x="782.0" y="60.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,678</text></g><g><title>呼吸内科 · 9月：7,847 人次</title><rect x="830" y="42" width="84" height="27" rx="8" fill="rgb(134,191,188)"/><text x="872.0" y="60.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">7,847</text></g><g><title>呼吸内科 · 10月：9,278 人次</title><rect x="920" y="42" width="84" height="27" rx="8" fill="rgb(99,172,168)"/><text x="962.0" y="60.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">9,278</text></g><g><title>呼吸内科 · 11月：10,133 人次</title><rect x="1010" y="42" width="84" height="27" rx="8" fill="rgb(78,160,157)"/><text x="1052.0" y="60.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">10,133</text></g><g><title>呼吸内科 · 12月：12,822 人次</title><rect x="1100" y="42" width="84" height="27" rx="8" fill="rgb(13,124,120)"/><text x="1142.0" y="60.0" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">12,822</text></g><text x="1274" y="60.0" font-size="13.5" font-weight="700" fill="#143c52" text-anchor="end">107,239</text><text x="4" y="95.0" font-size="13.5" font-weight="600" fill="#1f3b53">心血管内科</text><g><title>心血管内科 · 1月：9,864 人次</title><rect x="110" y="77" width="84" height="27" rx="8" fill="rgb(85,164,160)"/><text x="152.0" y="95.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">9,864</text></g><g><title>心血管内科 · 2月：8,103 人次</title><rect x="200" y="77" width="84" height="27" rx="8" fill="rgb(128,187,184)"/><text x="242.0" y="95.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">8,103</text></g><g><title>心血管内科 · 3月：8,230 人次</title><rect x="290" y="77" width="84" height="27" rx="8" fill="rgb(124,186,183)"/><text x="332.0" y="95.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">8,230</text></g><g><title>心血管内科 · 4月：7,723 人次</title><rect x="380" y="77" width="84" height="27" rx="8" fill="rgb(137,192,190)"/><text x="422.0" y="95.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">7,723</text></g><g><title>心血管内科 · 5月：7,413 人次</title><rect x="470" y="77" width="84" height="27" rx="8" fill="rgb(144,197,194)"/><text x="512.0" y="95.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">7,413</text></g><g><title>心血管内科 · 6月：6,475 人次</title><rect x="560" y="77" width="84" height="27" rx="8" fill="rgb(167,209,207)"/><text x="602.0" y="95.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,475</text></g><g><title>心血管内科 · 7月：6,765 人次</title><rect x="650" y="77" width="84" height="27" rx="8" fill="rgb(160,205,203)"/><text x="692.0" y="95.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,765</text></g><g><title>心血管内科 · 8月：7,159 人次</title><rect x="740" y="77" width="84" height="27" rx="8" fill="rgb(150,200,197)"/><text x="782.0" y="95.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">7,159</text></g><g><title>心血管内科 · 9月：7,759 人次</title><rect x="830" y="77" width="84" height="27" rx="8" fill="rgb(136,192,189)"/><text x="872.0" y="95.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">7,759</text></g><g><title>心血管内科 · 10月：8,508 人次</title><rect x="920" y="77" width="84" height="27" rx="8" fill="rgb(118,182,179)"/><text x="962.0" y="95.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">8,508</text></g><g><title>心血管内科 · 11月：8,665 人次</title><rect x="1010" y="77" width="84" height="27" rx="8" fill="rgb(114,180,177)"/><text x="1052.0" y="95.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">8,665</text></g><g><title>心血管内科 · 12月：10,325 人次</title><rect x="1100" y="77" width="84" height="27" rx="8" fill="rgb(74,157,154)"/><text x="1142.0" y="95.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">10,325</text></g><text x="1274" y="95.0" font-size="13.5" font-weight="700" fill="#143c52" text-anchor="end">96,989</text><text x="4" y="130.0" font-size="13.5" font-weight="600" fill="#1f3b53">儿科</text><g><title>儿科 · 1月：10,245 人次</title><rect x="110" y="112" width="84" height="27" rx="8" fill="rgb(76,159,155)"/><text x="152.0" y="130.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">10,245</text></g><g><title>儿科 · 2月：8,224 人次</title><rect x="200" y="112" width="84" height="27" rx="8" fill="rgb(125,186,183)"/><text x="242.0" y="130.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">8,224</text></g><g><title>儿科 · 3月：7,919 人次</title><rect x="290" y="112" width="84" height="27" rx="8" fill="rgb(132,190,187)"/><text x="332.0" y="130.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">7,919</text></g><g><title>儿科 · 4月：7,268 人次</title><rect x="380" y="112" width="84" height="27" rx="8" fill="rgb(148,198,196)"/><text x="422.0" y="130.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">7,268</text></g><g><title>儿科 · 5月：6,894 人次</title><rect x="470" y="112" width="84" height="27" rx="8" fill="rgb(157,204,201)"/><text x="512.0" y="130.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,894</text></g><g><title>儿科 · 6月：5,799 人次</title><rect x="560" y="112" width="84" height="27" rx="8" fill="rgb(183,218,216)"/><text x="602.0" y="130.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,799</text></g><g><title>儿科 · 7月：5,962 人次</title><rect x="650" y="112" width="84" height="27" rx="8" fill="rgb(180,216,214)"/><text x="692.0" y="130.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,962</text></g><g><title>儿科 · 8月：6,300 人次</title><rect x="740" y="112" width="84" height="27" rx="8" fill="rgb(171,211,209)"/><text x="782.0" y="130.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,300</text></g><g><title>儿科 · 9月：7,456 人次</title><rect x="830" y="112" width="84" height="27" rx="8" fill="rgb(143,196,193)"/><text x="872.0" y="130.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">7,456</text></g><g><title>儿科 · 10月：8,345 人次</title><rect x="920" y="112" width="84" height="27" rx="8" fill="rgb(122,184,181)"/><text x="962.0" y="130.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">8,345</text></g><g><title>儿科 · 11月：8,657 人次</title><rect x="1010" y="112" width="84" height="27" rx="8" fill="rgb(114,180,177)"/><text x="1052.0" y="130.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">8,657</text></g><g><title>儿科 · 12月：10,693 人次</title><rect x="1100" y="112" width="84" height="27" rx="8" fill="rgb(65,153,149)"/><text x="1142.0" y="130.0" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">10,693</text></g><text x="1274" y="130.0" font-size="13.5" font-weight="700" fill="#143c52" text-anchor="end">93,762</text><text x="4" y="165.0" font-size="13.5" font-weight="600" fill="#1f3b53">消化内科</text><g><title>消化内科 · 1月：7,361 人次</title><rect x="110" y="147" width="84" height="27" rx="8" fill="rgb(146,197,194)"/><text x="152.0" y="165.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">7,361</text></g><g><title>消化内科 · 2月：6,471 人次</title><rect x="200" y="147" width="84" height="27" rx="8" fill="rgb(167,209,207)"/><text x="242.0" y="165.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,471</text></g><g><title>消化内科 · 3月：7,122 人次</title><rect x="290" y="147" width="84" height="27" rx="8" fill="rgb(151,200,198)"/><text x="332.0" y="165.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">7,122</text></g><g><title>消化内科 · 4月：7,175 人次</title><rect x="380" y="147" width="84" height="27" rx="8" fill="rgb(150,200,197)"/><text x="422.0" y="165.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">7,175</text></g><g><title>消化内科 · 5月：7,229 人次</title><rect x="470" y="147" width="84" height="27" rx="8" fill="rgb(149,199,196)"/><text x="512.0" y="165.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">7,229</text></g><g><title>消化内科 · 6月：6,838 人次</title><rect x="560" y="147" width="84" height="27" rx="8" fill="rgb(158,204,202)"/><text x="602.0" y="165.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,838</text></g><g><title>消化内科 · 7月：7,277 人次</title><rect x="650" y="147" width="84" height="27" rx="8" fill="rgb(148,198,196)"/><text x="692.0" y="165.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">7,277</text></g><g><title>消化内科 · 8月：6,959 人次</title><rect x="740" y="147" width="84" height="27" rx="8" fill="rgb(155,203,200)"/><text x="782.0" y="165.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,959</text></g><g><title>消化内科 · 9月：7,179 人次</title><rect x="830" y="147" width="84" height="27" rx="8" fill="rgb(150,200,197)"/><text x="872.0" y="165.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">7,179</text></g><g><title>消化内科 · 10月：7,317 人次</title><rect x="920" y="147" width="84" height="27" rx="8" fill="rgb(147,198,195)"/><text x="962.0" y="165.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">7,317</text></g><g><title>消化内科 · 11月：6,896 人次</title><rect x="1010" y="147" width="84" height="27" rx="8" fill="rgb(157,203,201)"/><text x="1052.0" y="165.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,896</text></g><g><title>消化内科 · 12月：7,708 人次</title><rect x="1100" y="147" width="84" height="27" rx="8" fill="rgb(137,193,190)"/><text x="1142.0" y="165.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">7,708</text></g><text x="1274" y="165.0" font-size="13.5" font-weight="700" fill="#143c52" text-anchor="end">85,532</text><text x="4" y="200.0" font-size="13.5" font-weight="600" fill="#1f3b53">骨科</text><g><title>骨科 · 1月：7,179 人次</title><rect x="110" y="182" width="84" height="27" rx="8" fill="rgb(150,200,197)"/><text x="152.0" y="200.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">7,179</text></g><g><title>骨科 · 2月：6,009 人次</title><rect x="200" y="182" width="84" height="27" rx="8" fill="rgb(178,215,213)"/><text x="242.0" y="200.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,009</text></g><g><title>骨科 · 3月：6,272 人次</title><rect x="290" y="182" width="84" height="27" rx="8" fill="rgb(172,212,209)"/><text x="332.0" y="200.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,272</text></g><g><title>骨科 · 4月：6,240 人次</title><rect x="380" y="182" width="84" height="27" rx="8" fill="rgb(173,212,210)"/><text x="422.0" y="200.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,240</text></g><g><title>骨科 · 5月：6,139 人次</title><rect x="470" y="182" width="84" height="27" rx="8" fill="rgb(175,214,211)"/><text x="512.0" y="200.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,139</text></g><g><title>骨科 · 6月：5,568 人次</title><rect x="560" y="182" width="84" height="27" rx="8" fill="rgb(189,221,219)"/><text x="602.0" y="200.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,568</text></g><g><title>骨科 · 7月：5,899 人次</title><rect x="650" y="182" width="84" height="27" rx="8" fill="rgb(181,217,214)"/><text x="692.0" y="200.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,899</text></g><g><title>骨科 · 8月：5,880 人次</title><rect x="740" y="182" width="84" height="27" rx="8" fill="rgb(182,217,215)"/><text x="782.0" y="200.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,880</text></g><g><title>骨科 · 9月：6,260 人次</title><rect x="830" y="182" width="84" height="27" rx="8" fill="rgb(172,212,209)"/><text x="872.0" y="200.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,260</text></g><g><title>骨科 · 10月：6,821 人次</title><rect x="920" y="182" width="84" height="27" rx="8" fill="rgb(159,204,202)"/><text x="962.0" y="200.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,821</text></g><g><title>骨科 · 11月：6,701 人次</title><rect x="1010" y="182" width="84" height="27" rx="8" fill="rgb(162,206,203)"/><text x="1052.0" y="200.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,701</text></g><g><title>骨科 · 12月：7,966 人次</title><rect x="1100" y="182" width="84" height="27" rx="8" fill="rgb(131,189,186)"/><text x="1142.0" y="200.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">7,966</text></g><text x="1274" y="200.0" font-size="13.5" font-weight="700" fill="#143c52" text-anchor="end">76,934</text><text x="4" y="235.0" font-size="13.5" font-weight="600" fill="#1f3b53">妇产科</text><g><title>妇产科 · 1月：6,090 人次</title><rect x="110" y="217" width="84" height="27" rx="8" fill="rgb(176,214,212)"/><text x="152.0" y="235.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,090</text></g><g><title>妇产科 · 2月：5,396 人次</title><rect x="200" y="217" width="84" height="27" rx="8" fill="rgb(193,224,221)"/><text x="242.0" y="235.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,396</text></g><g><title>妇产科 · 3月：5,956 人次</title><rect x="290" y="217" width="84" height="27" rx="8" fill="rgb(180,216,214)"/><text x="332.0" y="235.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,956</text></g><g><title>妇产科 · 4月：6,120 人次</title><rect x="380" y="217" width="84" height="27" rx="8" fill="rgb(176,214,211)"/><text x="422.0" y="235.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,120</text></g><g><title>妇产科 · 5月：5,968 人次</title><rect x="470" y="217" width="84" height="27" rx="8" fill="rgb(179,216,213)"/><text x="512.0" y="235.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,968</text></g><g><title>妇产科 · 6月：5,801 人次</title><rect x="560" y="217" width="84" height="27" rx="8" fill="rgb(183,218,216)"/><text x="602.0" y="235.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,801</text></g><g><title>妇产科 · 7月：6,024 人次</title><rect x="650" y="217" width="84" height="27" rx="8" fill="rgb(178,215,213)"/><text x="692.0" y="235.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,024</text></g><g><title>妇产科 · 8月：5,944 人次</title><rect x="740" y="217" width="84" height="27" rx="8" fill="rgb(180,216,214)"/><text x="782.0" y="235.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,944</text></g><g><title>妇产科 · 9月：6,050 人次</title><rect x="830" y="217" width="84" height="27" rx="8" fill="rgb(177,215,212)"/><text x="872.0" y="235.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,050</text></g><g><title>妇产科 · 10月：6,119 人次</title><rect x="920" y="217" width="84" height="27" rx="8" fill="rgb(176,214,211)"/><text x="962.0" y="235.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,119</text></g><g><title>妇产科 · 11月：5,827 人次</title><rect x="1010" y="217" width="84" height="27" rx="8" fill="rgb(183,218,215)"/><text x="1052.0" y="235.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,827</text></g><g><title>妇产科 · 12月：6,467 人次</title><rect x="1100" y="217" width="84" height="27" rx="8" fill="rgb(167,209,207)"/><text x="1142.0" y="235.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,467</text></g><text x="1274" y="235.0" font-size="13.5" font-weight="700" fill="#143c52" text-anchor="end">71,762</text><text x="4" y="270.0" font-size="13.5" font-weight="600" fill="#1f3b53">神经内科</text><g><title>神经内科 · 1月：6,086 人次</title><rect x="110" y="252" width="84" height="27" rx="8" fill="rgb(177,214,212)"/><text x="152.0" y="270.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,086</text></g><g><title>神经内科 · 2月：5,422 人次</title><rect x="200" y="252" width="84" height="27" rx="8" fill="rgb(193,223,221)"/><text x="242.0" y="270.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,422</text></g><g><title>神经内科 · 3月：5,951 人次</title><rect x="290" y="252" width="84" height="27" rx="8" fill="rgb(180,216,214)"/><text x="332.0" y="270.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,951</text></g><g><title>神经内科 · 4月：5,962 人次</title><rect x="380" y="252" width="84" height="27" rx="8" fill="rgb(180,216,214)"/><text x="422.0" y="270.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,962</text></g><g><title>神经内科 · 5月：6,008 人次</title><rect x="470" y="252" width="84" height="27" rx="8" fill="rgb(178,215,213)"/><text x="512.0" y="270.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,008</text></g><g><title>神经内科 · 6月：5,734 人次</title><rect x="560" y="252" width="84" height="27" rx="8" fill="rgb(185,219,217)"/><text x="602.0" y="270.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,734</text></g><g><title>神经内科 · 7月：6,022 人次</title><rect x="650" y="252" width="84" height="27" rx="8" fill="rgb(178,215,213)"/><text x="692.0" y="270.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,022</text></g><g><title>神经内科 · 8月：5,984 人次</title><rect x="740" y="252" width="84" height="27" rx="8" fill="rgb(179,216,213)"/><text x="782.0" y="270.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,984</text></g><g><title>神经内科 · 9月：5,936 人次</title><rect x="830" y="252" width="84" height="27" rx="8" fill="rgb(180,216,214)"/><text x="872.0" y="270.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,936</text></g><g><title>神经内科 · 10月：6,239 人次</title><rect x="920" y="252" width="84" height="27" rx="8" fill="rgb(173,212,210)"/><text x="962.0" y="270.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,239</text></g><g><title>神经内科 · 11月：5,929 人次</title><rect x="1010" y="252" width="84" height="27" rx="8" fill="rgb(180,216,214)"/><text x="1052.0" y="270.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,929</text></g><g><title>神经内科 · 12月：6,394 人次</title><rect x="1100" y="252" width="84" height="27" rx="8" fill="rgb(169,210,208)"/><text x="1142.0" y="270.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,394</text></g><text x="1274" y="270.0" font-size="13.5" font-weight="700" fill="#143c52" text-anchor="end">71,667</text><text x="4" y="305.0" font-size="13.5" font-weight="600" fill="#1f3b53">内分泌科</text><g><title>内分泌科 · 1月：5,658 人次</title><rect x="110" y="287" width="84" height="27" rx="8" fill="rgb(187,220,218)"/><text x="152.0" y="305.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,658</text></g><g><title>内分泌科 · 2月：4,949 人次</title><rect x="200" y="287" width="84" height="27" rx="8" fill="rgb(204,230,227)"/><text x="242.0" y="305.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">4,949</text></g><g><title>内分泌科 · 3月：5,570 人次</title><rect x="290" y="287" width="84" height="27" rx="8" fill="rgb(189,221,219)"/><text x="332.0" y="305.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,570</text></g><g><title>内分泌科 · 4月：5,623 人次</title><rect x="380" y="287" width="84" height="27" rx="8" fill="rgb(188,221,218)"/><text x="422.0" y="305.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,623</text></g><g><title>内分泌科 · 5月：5,747 人次</title><rect x="470" y="287" width="84" height="27" rx="8" fill="rgb(185,219,216)"/><text x="512.0" y="305.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,747</text></g><g><title>内分泌科 · 6月：5,208 人次</title><rect x="560" y="287" width="84" height="27" rx="8" fill="rgb(198,226,224)"/><text x="602.0" y="305.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,208</text></g><g><title>内分泌科 · 7月：5,688 人次</title><rect x="650" y="287" width="84" height="27" rx="8" fill="rgb(186,220,217)"/><text x="692.0" y="305.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,688</text></g><g><title>内分泌科 · 8月：5,585 人次</title><rect x="740" y="287" width="84" height="27" rx="8" fill="rgb(189,221,219)"/><text x="782.0" y="305.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,585</text></g><g><title>内分泌科 · 9月：5,520 人次</title><rect x="830" y="287" width="84" height="27" rx="8" fill="rgb(190,222,220)"/><text x="872.0" y="305.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,520</text></g><g><title>内分泌科 · 10月：5,857 人次</title><rect x="920" y="287" width="84" height="27" rx="8" fill="rgb(182,217,215)"/><text x="962.0" y="305.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,857</text></g><g><title>内分泌科 · 11月：5,656 人次</title><rect x="1010" y="287" width="84" height="27" rx="8" fill="rgb(187,220,218)"/><text x="1052.0" y="305.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,656</text></g><g><title>内分泌科 · 12月：6,109 人次</title><rect x="1100" y="287" width="84" height="27" rx="8" fill="rgb(176,214,212)"/><text x="1142.0" y="305.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,109</text></g><text x="1274" y="305.0" font-size="13.5" font-weight="700" fill="#143c52" text-anchor="end">67,170</text><text x="4" y="340.0" font-size="13.5" font-weight="600" fill="#1f3b53">皮肤科</text><g><title>皮肤科 · 1月：4,571 人次</title><rect x="110" y="322" width="84" height="27" rx="8" fill="rgb(213,235,232)"/><text x="152.0" y="340.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">4,571</text></g><g><title>皮肤科 · 2月：3,958 人次</title><rect x="200" y="322" width="84" height="27" rx="8" fill="rgb(228,243,241)"/><text x="242.0" y="340.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">3,958</text></g><g><title>皮肤科 · 3月：4,751 人次</title><rect x="290" y="322" width="84" height="27" rx="8" fill="rgb(209,232,230)"/><text x="332.0" y="340.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">4,751</text></g><g><title>皮肤科 · 4月：5,376 人次</title><rect x="380" y="322" width="84" height="27" rx="8" fill="rgb(194,224,222)"/><text x="422.0" y="340.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,376</text></g><g><title>皮肤科 · 5月：5,863 人次</title><rect x="470" y="322" width="84" height="27" rx="8" fill="rgb(182,217,215)"/><text x="512.0" y="340.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,863</text></g><g><title>皮肤科 · 6月：6,334 人次</title><rect x="560" y="322" width="84" height="27" rx="8" fill="rgb(170,211,208)"/><text x="602.0" y="340.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,334</text></g><g><title>皮肤科 · 7月：7,128 人次</title><rect x="650" y="322" width="84" height="27" rx="8" fill="rgb(151,200,198)"/><text x="692.0" y="340.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">7,128</text></g><g><title>皮肤科 · 8月：6,794 人次</title><rect x="740" y="322" width="84" height="27" rx="8" fill="rgb(159,205,202)"/><text x="782.0" y="340.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,794</text></g><g><title>皮肤科 · 9月：5,734 人次</title><rect x="830" y="322" width="84" height="27" rx="8" fill="rgb(185,219,217)"/><text x="872.0" y="340.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,734</text></g><g><title>皮肤科 · 10月：5,344 人次</title><rect x="920" y="322" width="84" height="27" rx="8" fill="rgb(195,224,222)"/><text x="962.0" y="340.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,344</text></g><g><title>皮肤科 · 11月：4,528 人次</title><rect x="1010" y="322" width="84" height="27" rx="8" fill="rgb(214,235,233)"/><text x="1052.0" y="340.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">4,528</text></g><g><title>皮肤科 · 12月：4,811 人次</title><rect x="1100" y="322" width="84" height="27" rx="8" fill="rgb(207,231,229)"/><text x="1142.0" y="340.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">4,811</text></g><text x="1274" y="340.0" font-size="13.5" font-weight="700" fill="#143c52" text-anchor="end">65,192</text><text x="4" y="375.0" font-size="13.5" font-weight="600" fill="#1f3b53">普通外科</text><g><title>普通外科 · 1月：5,413 人次</title><rect x="110" y="357" width="84" height="27" rx="8" fill="rgb(193,223,221)"/><text x="152.0" y="375.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,413</text></g><g><title>普通外科 · 2月：4,664 人次</title><rect x="200" y="357" width="84" height="27" rx="8" fill="rgb(211,233,231)"/><text x="242.0" y="375.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">4,664</text></g><g><title>普通外科 · 3月：5,207 人次</title><rect x="290" y="357" width="84" height="27" rx="8" fill="rgb(198,226,224)"/><text x="332.0" y="375.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,207</text></g><g><title>普通外科 · 4月：5,301 人次</title><rect x="380" y="357" width="84" height="27" rx="8" fill="rgb(196,225,223)"/><text x="422.0" y="375.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,301</text></g><g><title>普通外科 · 5月：5,280 人次</title><rect x="470" y="357" width="84" height="27" rx="8" fill="rgb(196,225,223)"/><text x="512.0" y="375.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,280</text></g><g><title>普通外科 · 6月：5,047 人次</title><rect x="560" y="357" width="84" height="27" rx="8" fill="rgb(202,228,226)"/><text x="602.0" y="375.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,047</text></g><g><title>普通外科 · 7月：5,327 人次</title><rect x="650" y="357" width="84" height="27" rx="8" fill="rgb(195,225,222)"/><text x="692.0" y="375.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,327</text></g><g><title>普通外科 · 8月：5,213 人次</title><rect x="740" y="357" width="84" height="27" rx="8" fill="rgb(198,226,224)"/><text x="782.0" y="375.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,213</text></g><g><title>普通外科 · 9月：5,308 人次</title><rect x="830" y="357" width="84" height="27" rx="8" fill="rgb(195,225,222)"/><text x="872.0" y="375.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,308</text></g><g><title>普通外科 · 10月：5,415 人次</title><rect x="920" y="357" width="84" height="27" rx="8" fill="rgb(193,223,221)"/><text x="962.0" y="375.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,415</text></g><g><title>普通外科 · 11月：5,085 人次</title><rect x="1010" y="357" width="84" height="27" rx="8" fill="rgb(201,228,225)"/><text x="1052.0" y="375.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,085</text></g><g><title>普通外科 · 12月：5,609 人次</title><rect x="1100" y="357" width="84" height="27" rx="8" fill="rgb(188,221,218)"/><text x="1142.0" y="375.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,609</text></g><text x="1274" y="375.0" font-size="13.5" font-weight="700" fill="#143c52" text-anchor="end">62,869</text><text x="4" y="410.0" font-size="13.5" font-weight="600" fill="#1f3b53">眼科</text><g><title>眼科 · 1月：4,439 人次</title><rect x="110" y="392" width="84" height="27" rx="8" fill="rgb(216,236,234)"/><text x="152.0" y="410.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">4,439</text></g><g><title>眼科 · 2月：3,824 人次</title><rect x="200" y="392" width="84" height="27" rx="8" fill="rgb(231,245,243)"/><text x="242.0" y="410.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">3,824</text></g><g><title>眼科 · 3月：4,655 人次</title><rect x="290" y="392" width="84" height="27" rx="8" fill="rgb(211,234,231)"/><text x="332.0" y="410.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">4,655</text></g><g><title>眼科 · 4月：5,024 人次</title><rect x="380" y="392" width="84" height="27" rx="8" fill="rgb(202,229,226)"/><text x="422.0" y="410.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,024</text></g><g><title>眼科 · 5月：5,298 人次</title><rect x="470" y="392" width="84" height="27" rx="8" fill="rgb(196,225,223)"/><text x="512.0" y="410.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,298</text></g><g><title>眼科 · 6月：5,309 人次</title><rect x="560" y="392" width="84" height="27" rx="8" fill="rgb(195,225,222)"/><text x="602.0" y="410.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,309</text></g><g><title>眼科 · 7月：6,160 人次</title><rect x="650" y="392" width="84" height="27" rx="8" fill="rgb(175,213,211)"/><text x="692.0" y="410.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">6,160</text></g><g><title>眼科 · 8月：5,877 人次</title><rect x="740" y="392" width="84" height="27" rx="8" fill="rgb(182,217,215)"/><text x="782.0" y="410.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,877</text></g><g><title>眼科 · 9月：5,385 人次</title><rect x="830" y="392" width="84" height="27" rx="8" fill="rgb(194,224,221)"/><text x="872.0" y="410.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,385</text></g><g><title>眼科 · 10月：5,026 人次</title><rect x="920" y="392" width="84" height="27" rx="8" fill="rgb(202,229,226)"/><text x="962.0" y="410.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,026</text></g><g><title>眼科 · 11月：4,416 人次</title><rect x="1010" y="392" width="84" height="27" rx="8" fill="rgb(217,237,235)"/><text x="1052.0" y="410.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">4,416</text></g><g><title>眼科 · 12月：4,639 人次</title><rect x="1100" y="392" width="84" height="27" rx="8" fill="rgb(212,234,232)"/><text x="1142.0" y="410.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">4,639</text></g><text x="1274" y="410.0" font-size="13.5" font-weight="700" fill="#143c52" text-anchor="end">60,052</text><text x="4" y="445.0" font-size="13.5" font-weight="600" fill="#1f3b53">耳鼻喉科</text><g><title>耳鼻喉科 · 1月：5,547 人次</title><rect x="110" y="427" width="84" height="27" rx="8" fill="rgb(190,222,219)"/><text x="152.0" y="445.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,547</text></g><g><title>耳鼻喉科 · 2月：4,393 人次</title><rect x="200" y="427" width="84" height="27" rx="8" fill="rgb(218,237,235)"/><text x="242.0" y="445.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">4,393</text></g><g><title>耳鼻喉科 · 3月：4,616 人次</title><rect x="290" y="427" width="84" height="27" rx="8" fill="rgb(212,234,232)"/><text x="332.0" y="445.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">4,616</text></g><g><title>耳鼻喉科 · 4月：4,365 人次</title><rect x="380" y="427" width="84" height="27" rx="8" fill="rgb(218,237,235)"/><text x="422.0" y="445.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">4,365</text></g><g><title>耳鼻喉科 · 5月：4,151 人次</title><rect x="470" y="427" width="84" height="27" rx="8" fill="rgb(223,240,238)"/><text x="512.0" y="445.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">4,151</text></g><g><title>耳鼻喉科 · 6月：3,800 人次</title><rect x="560" y="427" width="84" height="27" rx="8" fill="rgb(232,245,243)"/><text x="602.0" y="445.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">3,800</text></g><g><title>耳鼻喉科 · 7月：3,979 人次</title><rect x="650" y="427" width="84" height="27" rx="8" fill="rgb(228,243,241)"/><text x="692.0" y="445.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">3,979</text></g><g><title>耳鼻喉科 · 8月：3,998 人次</title><rect x="740" y="427" width="84" height="27" rx="8" fill="rgb(227,242,240)"/><text x="782.0" y="445.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">3,998</text></g><g><title>耳鼻喉科 · 9月：4,479 人次</title><rect x="830" y="427" width="84" height="27" rx="8" fill="rgb(216,236,234)"/><text x="872.0" y="445.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">4,479</text></g><g><title>耳鼻喉科 · 10月：4,738 人次</title><rect x="920" y="427" width="84" height="27" rx="8" fill="rgb(209,232,230)"/><text x="962.0" y="445.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">4,738</text></g><g><title>耳鼻喉科 · 11月：4,861 人次</title><rect x="1010" y="427" width="84" height="27" rx="8" fill="rgb(206,231,229)"/><text x="1052.0" y="445.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">4,861</text></g><g><title>耳鼻喉科 · 12月：5,759 人次</title><rect x="1100" y="427" width="84" height="27" rx="8" fill="rgb(184,219,216)"/><text x="1142.0" y="445.0" font-size="12" font-weight="600" fill="#173b4c" text-anchor="middle">5,759</text></g><text x="1274" y="445.0" font-size="13.5" font-weight="700" fill="#143c52" text-anchor="end">54,686</text></svg>
+    </article>
+  </section>
+
+  <section class="row two-rev" aria-label="就诊节律与人群结构">
+    <article class="card">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="title-icon amber"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.8"/><path d="M12 7.2V12l3.2 2"/></svg></span>
+          <div><h2>全天就诊节律</h2><div class="card-sub">完成就诊人次按就诊时间小时分布 · 00–23 时</div></div>
+        </div>
+        <span class="pill amber">高峰 09:00</span>
+      </div>
+      <svg class="chart" viewBox="0 0 620 286" role="img" aria-label="完成就诊量按小时分布"><defs><linearGradient id="hourBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16a79c"/><stop offset="1" stop-color="#6fd8cd"/></linearGradient><linearGradient id="peakBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#fcd38d"/></linearGradient></defs><line x1="48" y1="250.00" x2="604" y2="250.00" stroke="#e7eff3" stroke-width="1"/><text x="39" y="254.00" font-size="10.5" fill="#7b95a8" text-anchor="end">0</text><line x1="48" y1="178.67" x2="604" y2="178.67" stroke="#e7eff3" stroke-width="1"/><text x="39" y="182.67" font-size="10.5" fill="#7b95a8" text-anchor="end">8万</text><line x1="48" y1="107.33" x2="604" y2="107.33" stroke="#e7eff3" stroke-width="1"/><text x="39" y="111.33" font-size="10.5" fill="#7b95a8" text-anchor="end">16万</text><line x1="48" y1="36.00" x2="604" y2="36.00" stroke="#e7eff3" stroke-width="1"/><text x="39" y="40.00" font-size="10.5" fill="#7b95a8" text-anchor="end">24万</text><g><title>00:00–01:00：2,945 人次</title><rect x="53.08" y="247.37" width="13.0" height="2.63" rx="4.5" fill="url(#hourBar)" fill-opacity="0.49"/></g><g><title>01:00–02:00：2,991 人次</title><rect x="76.25" y="247.33" width="13.0" height="2.67" rx="4.5" fill="url(#hourBar)" fill-opacity="0.49"/></g><g><title>02:00–03:00：3,024 人次</title><rect x="99.42" y="247.30" width="13.0" height="2.70" rx="4.5" fill="url(#hourBar)" fill-opacity="0.49"/></g><g><title>03:00–04:00：3,129 人次</title><rect x="122.58" y="247.21" width="13.0" height="2.79" rx="4.5" fill="url(#hourBar)" fill-opacity="0.49"/></g><g><title>04:00–05:00：3,095 人次</title><rect x="145.75" y="247.24" width="13.0" height="2.76" rx="4.5" fill="url(#hourBar)" fill-opacity="0.49"/></g><g><title>05:00–06:00：3,025 人次</title><rect x="168.92" y="247.30" width="13.0" height="2.70" rx="4.5" fill="url(#hourBar)" fill-opacity="0.49"/></g><g><title>06:00–07:00：3,041 人次</title><rect x="192.08" y="247.29" width="13.0" height="2.71" rx="4.5" fill="url(#hourBar)" fill-opacity="0.49"/></g><g><title>07:00–08:00：19,209 人次</title><rect x="215.25" y="232.87" width="13.0" height="17.13" rx="4.5" fill="url(#hourBar)" fill-opacity="0.52"/></g><g><title>08:00–09:00：133,949 人次</title><rect x="238.42" y="130.56" width="13.0" height="119.44" rx="4.5" fill="url(#hourBar)" fill-opacity="0.79"/></g><g><title>09:00–10:00：182,334 人次</title><rect x="261.58" y="87.42" width="13.0" height="162.58" rx="4.5" fill="url(#peakBar)" fill-opacity="1.00"/></g><g><title>10:00–11:00：150,435 人次</title><rect x="284.75" y="115.86" width="13.0" height="134.14" rx="4.5" fill="url(#hourBar)" fill-opacity="0.83"/></g><g><title>11:00–12:00：85,609 人次</title><rect x="307.92" y="173.67" width="13.0" height="76.33" rx="4.5" fill="url(#hourBar)" fill-opacity="0.68"/></g><g><title>12:00–13:00：21,688 人次</title><rect x="331.08" y="230.66" width="13.0" height="19.34" rx="4.5" fill="url(#hourBar)" fill-opacity="0.53"/></g><g><title>13:00–14:00：29,911 人次</title><rect x="354.25" y="223.33" width="13.0" height="26.67" rx="4.5" fill="url(#hourBar)" fill-opacity="0.55"/></g><g><title>14:00–15:00：94,577 人次</title><rect x="377.42" y="165.67" width="13.0" height="84.33" rx="4.5" fill="url(#hourBar)" fill-opacity="0.70"/></g><g><title>15:00–16:00：78,413 人次</title><rect x="400.58" y="180.08" width="13.0" height="69.92" rx="4.5" fill="url(#hourBar)" fill-opacity="0.66"/></g><g><title>16:00–17:00：45,979 人次</title><rect x="423.75" y="209.00" width="13.0" height="41.00" rx="4.5" fill="url(#hourBar)" fill-opacity="0.59"/></g><g><title>17:00–18:00：21,790 人次</title><rect x="446.92" y="230.57" width="13.0" height="19.43" rx="4.5" fill="url(#hourBar)" fill-opacity="0.53"/></g><g><title>18:00–19:00：5,704 人次</title><rect x="470.08" y="244.91" width="13.0" height="5.09" rx="4.5" fill="url(#hourBar)" fill-opacity="0.49"/></g><g><title>19:00–20:00：5,639 人次</title><rect x="493.25" y="244.97" width="13.0" height="5.03" rx="4.5" fill="url(#hourBar)" fill-opacity="0.49"/></g><g><title>20:00–21:00：5,684 人次</title><rect x="516.42" y="244.93" width="13.0" height="5.07" rx="4.5" fill="url(#hourBar)" fill-opacity="0.49"/></g><g><title>21:00–22:00：5,622 人次</title><rect x="539.58" y="244.99" width="13.0" height="5.01" rx="4.5" fill="url(#hourBar)" fill-opacity="0.49"/></g><g><title>22:00–23:00：3,069 人次</title><rect x="562.75" y="247.26" width="13.0" height="2.74" rx="4.5" fill="url(#hourBar)" fill-opacity="0.49"/></g><g><title>23:00–00:00：2,992 人次</title><rect x="585.92" y="247.33" width="13.0" height="2.67" rx="4.5" fill="url(#hourBar)" fill-opacity="0.49"/></g><text x="268.08" y="76.42" font-size="11" font-weight="700" fill="#b36a0a" text-anchor="middle">峰值 9时</text><text x="59.58" y="274" font-size="10.5" font-weight="500" fill="#7b95a8" text-anchor="middle">00</text><text x="129.08" y="274" font-size="10.5" font-weight="500" fill="#7b95a8" text-anchor="middle">03</text><text x="198.58" y="274" font-size="10.5" font-weight="500" fill="#7b95a8" text-anchor="middle">06</text><text x="268.08" y="274" font-size="10.5" font-weight="700" fill="#0b6b65" text-anchor="middle">09</text><text x="337.58" y="274" font-size="10.5" font-weight="500" fill="#7b95a8" text-anchor="middle">12</text><text x="407.08" y="274" font-size="10.5" font-weight="500" fill="#7b95a8" text-anchor="middle">15</text><text x="476.58" y="274" font-size="10.5" font-weight="500" fill="#7b95a8" text-anchor="middle">18</text><text x="546.08" y="274" font-size="10.5" font-weight="500" fill="#7b95a8" text-anchor="middle">21</text><text x="592.42" y="274" font-size="10.5" font-weight="500" fill="#7b95a8" text-anchor="middle">23</text></svg>
+      <div class="chart-footnote"><span class="dot-amber"></span>峰值时段 <b>09:00–10:00</b> · 182,334 人次（占 19.95%）&nbsp;&nbsp;·&nbsp;&nbsp;上午 08–11 时合计占 <b>60.44%</b></div>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="title-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><path d="M16 5.2a3 3 0 0 1 0 5.8M17.5 14.8c2 .7 3.5 2.5 3.5 5.2"/></svg></span>
+          <div><h2>就诊人群结构</h2><div class="card-sub">完成就诊人次按年龄段分布 · 附性别与医保类型构成</div></div>
+        </div>
+        <span class="pill">结构</span>
+      </div>
+      <div class="age-list"><div class="age-row"><div class="age-label">少年儿童（0–14岁）</div><div class="age-track"><div class="age-fill" style="width:23.95%;background:#f59e0b"></div></div><div class="age-value"><b>92,831</b><span>10.16%</span></div></div><div class="age-row"><div class="age-label">青年（15–34岁）</div><div class="age-track"><div class="age-fill" style="width:58.20%;background:#14b8a6"></div></div><div class="age-value"><b>225,548</b><span>24.68%</span></div></div><div class="age-row"><div class="age-label">中年（35–59岁）</div><div class="age-track"><div class="age-fill" style="width:100.00%;background:#3b82f6"></div></div><div class="age-value"><b>387,541</b><span>42.41%</span></div></div><div class="age-row"><div class="age-label">老年（≥60岁）</div><div class="age-track"><div class="age-fill" style="width:51.49%;background:#0f5e7a"></div></div><div class="age-value"><b>199,556</b><span>21.84%</span></div></div><div class="age-row"><div class="age-label">年龄未知</div><div class="age-track"><div class="age-fill" style="width:2.16%;background:#9fb2c1"></div></div><div class="age-value"><b>8,378</b><span>0.92%</span></div></div></div>
+      <div class="mini-composition"><span class="comp-chip">女 <b>53.66%</b></span><span class="comp-chip">男 <b>45.83%</b></span><span class="comp-chip">未知 <b>0.51%</b></span><span class="comp-chip">城镇职工 <b>41.63%</b></span><span class="comp-chip">城乡居民 <b>39.84%</b></span><span class="comp-chip">自费 <b>14.91%</b></span><span class="comp-chip">商业保险 <b>2.99%</b></span><span class="comp-chip">未知 <b>0.63%</b></span></div>
+      <div class="chart-footnote" style="flex-basis:100%;margin-top:2px"><span class="dot-teal"></span>占比最高人群：<b>中年（35–59岁）</b> · 42.41%</div>
+    </article>
+  </section>
+
+  <section class="row" aria-label="数据治理账本">
+    <article class="card quality-card">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="title-icon amber"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 19 5.8v5.7c0 4.5-2.8 7.9-7 9.7-4.2-1.8-7-5.2-7-9.7V5.8z"/><path d="m8.5 11.8 2.3 2.3 4.7-5"/></svg></span>
+          <div><h2>数据治理账本</h2><div class="card-sub">从 1,000,000 行合成原始记录到可信就诊量 · 硬规则隔离、软质量归入未知、四条不变量对账</div></div>
+        </div>
+        <span class="pill amber">可审计 · 可复跑</span>
+      </div>
+      <div class="quality-top"><div class="quality-left"><div class="subhead"><h3>技术清洗漏斗</h3><span>单位：行 · 硬规则按优先级命中</span></div><div class="funnel"><div class="stage dark"><div class="s-label">原始合成记录</div><div class="s-value">1,000,000</div><div class="s-rate">RAW · 100.00%</div></div><div class="funnel-arrow">→</div><div class="stage warm"><div class="s-label">通过硬规则 E01–E06</div><div class="s-value">972,488</div><div class="s-rate">技术有效 · 通过率 97.25%</div></div><div class="funnel-arrow">→</div><div class="stage"><div class="s-label">计入科室就诊量</div><div class="s-value">913,854</div><div class="s-rate">status=已完成 · 占有效 93.97%</div></div></div><div class="loss-row"><div class="loss-pill"><span class="loss-icon">⊘</span><div class="loss-text"><div class="loss-title">技术隔离<b>27,512</b>行 · 2.75%</div><div class="loss-detail">写入 quarantine_visit，保留源行号与原始记录</div></div></div><div class="loss-pill business"><span class="loss-icon">↷</span><div class="loss-text"><div class="loss-title">业务排除<b>58,634</b>行 · 不计入就诊量</div><div class="loss-detail">已取消 24,419 · 退号 19,567 · 未到诊 14,648</div></div></div></div></div><div class="quality-right"><div class="subhead"><h3>硬规则拦截构成</h3><span>合计 27,512 行 · 占原始 2.75%</span></div><div class="reject-list"><div class="reject-row"><span class="reject-code">E01</span><span class="reject-name" title="必填字段缺失">必填字段缺失</span><div class="reject-track"><div class="reject-fill" style="width:66.89%"></div></div><div class="reject-value">6,720<span>0.67%</span></div></div><div class="reject-row"><span class="reject-code">E02</span><span class="reject-name" title="科室无法映射">科室无法映射</span><div class="reject-track"><div class="reject-fill" style="width:19.80%"></div></div><div class="reject-value">1,989<span>0.20%</span></div></div><div class="reject-row"><span class="reject-code">E03</span><span class="reject-name" title="日期非法或超出观察窗">日期非法或超出观察窗</span><div class="reject-track"><div class="reject-fill" style="width:43.58%"></div></div><div class="reject-value">4,378<span>0.44%</span></div></div><div class="reject-row"><span class="reject-code">E04</span><span class="reject-name" title="时间格式非法">时间格式非法</span><div class="reject-track"><div class="reject-fill" style="width:8.12%"></div></div><div class="reject-value">816<span>0.08%</span></div></div><div class="reject-row"><span class="reject-code">E05</span><span class="reject-name" title="就诊类型或状态不在枚举内">类型/状态不在枚举内</span><div class="reject-track"><div class="reject-fill" style="width:20.11%"></div></div><div class="reject-value">2,020<span>0.20%</span></div></div><div class="reject-row"><span class="reject-code">E06</span><span class="reject-name" title="费用非法或越界">费用非法或越界</span><div class="reject-track"><div class="reject-fill" style="width:15.36%"></div></div><div class="reject-value">1,543<span>0.15%</span></div></div><div class="reject-row"><span class="reject-code">E07</span><span class="reject-name" title="重复就诊号（保留最早有效记录）">重复就诊号</span><div class="reject-track"><div class="reject-fill" style="width:100.00%"></div></div><div class="reject-value">10,046<span>1.00%</span></div></div></div></div></div><div class="soft-panel"><span class="soft-title">软质量处理 · 不丢弃就诊量</span><span class="soft-chip">科室名称归一 <b>19,648</b> 行</span><span class="soft-chip">年龄归入未知 <b>8,915</b> 行</span><span class="soft-chip">性别归入未知 <b>4,897</b> 行</span><span class="soft-chip">医保归入未知 <b>6,165</b> 行</span><span class="soft-chip">诊断归入未分类 <b>0</b> 行</span></div><div class="check-row"><span class="soft-title">对账不变量</span><span class="check"><span class="check-mark">✓</span>raw = clean + rejected</span><span class="check"><span class="check-mark">✓</span>clean = completed + excluded</span><span class="check"><span class="check-mark">✓</span>Σ拒绝原因 = rejected</span><span class="check"><span class="check-mark">✓</span>Σ科室完成量 = completed</span></div>
+    </article>
+  </section>
+
+  <section class="row" aria-label="科室运营明细">
+    <article class="card table-card">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="title-icon blue"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6.5h12M8 12h12M8 17.5h12"/><circle cx="4" cy="6.5" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="17.5" r="1"/></svg></span>
+          <div><h2>科室运营明细</h2><div class="card-sub">完成就诊量、份额、费用与季节峰值 · 金额为合成费用，仅作分析演示</div></div>
+        </div>
+        <span class="pill">TOP1 · 呼吸内科 11.73%</span>
+      </div>
+      <div class="table-scroll"><table class="detail" aria-label="科室运营明细"><thead><tr><th>排名</th><th>科室</th><th class="num">完成就诊量</th><th class="num">份额</th><th class="num">次均费用</th><th class="num">费用合计</th><th>峰值月份</th></tr></thead><tbody><tr><td><span class="rank top1">01</span></td><td><span class="dept-name">呼吸内科</span></td><td class="num"><span class="visit-cell"><span class="visit-mini"><i style="width:100.00%"></i></span><b>107,239</b></span></td><td class="num"><span class="share">11.73%</span></td><td class="num">¥266.31</td><td class="num">¥28,558,908.73</td><td><span class="peak-month">12月</span><span class="peak-note">峰值 12,822 人次</span></td></tr><tr><td><span class="rank top2">02</span></td><td><span class="dept-name">心血管内科</span></td><td class="num"><span class="visit-cell"><span class="visit-mini"><i style="width:90.44%"></i></span><b>96,989</b></span></td><td class="num"><span class="share">10.61%</span></td><td class="num">¥382.28</td><td class="num">¥37,076,638.21</td><td><span class="peak-month">12月</span><span class="peak-note">峰值 10,325 人次</span></td></tr><tr><td><span class="rank top3">03</span></td><td><span class="dept-name">儿科</span></td><td class="num"><span class="visit-cell"><span class="visit-mini"><i style="width:87.43%"></i></span><b>93,762</b></span></td><td class="num"><span class="share">10.26%</span></td><td class="num">¥186.14</td><td class="num">¥17,453,071.53</td><td><span class="peak-month">12月</span><span class="peak-note">峰值 10,693 人次</span></td></tr><tr><td><span class="rank">04</span></td><td><span class="dept-name">消化内科</span></td><td class="num"><span class="visit-cell"><span class="visit-mini"><i style="width:79.76%"></i></span><b>85,532</b></span></td><td class="num"><span class="share">9.36%</span></td><td class="num">¥317.22</td><td class="num">¥27,132,147.33</td><td><span class="peak-month">12月</span><span class="peak-note">峰值 7,708 人次</span></td></tr><tr><td><span class="rank">05</span></td><td><span class="dept-name">骨科</span></td><td class="num"><span class="visit-cell"><span class="visit-mini"><i style="width:71.74%"></i></span><b>76,934</b></span></td><td class="num"><span class="share">8.42%</span></td><td class="num">¥522.75</td><td class="num">¥40,217,460.24</td><td><span class="peak-month">12月</span><span class="peak-note">峰值 7,966 人次</span></td></tr><tr><td><span class="rank">06</span></td><td><span class="dept-name">妇产科</span></td><td class="num"><span class="visit-cell"><span class="visit-mini"><i style="width:66.92%"></i></span><b>71,762</b></span></td><td class="num"><span class="share">7.85%</span></td><td class="num">¥367.33</td><td class="num">¥26,360,252.79</td><td><span class="peak-month">12月</span><span class="peak-note">峰值 6,467 人次</span></td></tr><tr><td><span class="rank">07</span></td><td><span class="dept-name">神经内科</span></td><td class="num"><span class="visit-cell"><span class="visit-mini"><i style="width:66.83%"></i></span><b>71,667</b></span></td><td class="num"><span class="share">7.84%</span></td><td class="num">¥357.17</td><td class="num">¥25,597,498.53</td><td><span class="peak-month">12月</span><span class="peak-note">峰值 6,394 人次</span></td></tr><tr><td><span class="rank">08</span></td><td><span class="dept-name">内分泌科</span></td><td class="num"><span class="visit-cell"><span class="visit-mini"><i style="width:62.64%"></i></span><b>67,170</b></span></td><td class="num"><span class="share">7.35%</span></td><td class="num">¥236.50</td><td class="num">¥15,885,537.64</td><td><span class="peak-month">12月</span><span class="peak-note">峰值 6,109 人次</span></td></tr><tr><td><span class="rank">09</span></td><td><span class="dept-name">皮肤科</span></td><td class="num"><span class="visit-cell"><span class="visit-mini"><i style="width:60.79%"></i></span><b>65,192</b></span></td><td class="num"><span class="share">7.13%</span></td><td class="num">¥165.95</td><td class="num">¥10,818,621.80</td><td><span class="peak-month">7月</span><span class="peak-note">峰值 7,128 人次</span></td></tr><tr><td><span class="rank">10</span></td><td><span class="dept-name">普通外科</span></td><td class="num"><span class="visit-cell"><span class="visit-mini"><i style="width:58.63%"></i></span><b>62,869</b></span></td><td class="num"><span class="share">6.88%</span></td><td class="num">¥642.76</td><td class="num">¥40,409,744.38</td><td><span class="peak-month">12月</span><span class="peak-note">峰值 5,609 人次</span></td></tr><tr><td><span class="rank">11</span></td><td><span class="dept-name">眼科</span></td><td class="num"><span class="visit-cell"><span class="visit-mini"><i style="width:56.00%"></i></span><b>60,052</b></span></td><td class="num"><span class="share">6.57%</span></td><td class="num">¥225.99</td><td class="num">¥13,571,392.35</td><td><span class="peak-month">7月</span><span class="peak-note">峰值 6,160 人次</span></td></tr><tr><td><span class="rank">12</span></td><td><span class="dept-name">耳鼻喉科</span></td><td class="num"><span class="visit-cell"><span class="visit-mini"><i style="width:50.99%"></i></span><b>54,686</b></span></td><td class="num"><span class="share">5.98%</span></td><td class="num">¥211.70</td><td class="num">¥11,577,269.98</td><td><span class="peak-month">12月</span><span class="peak-note">峰值 5,759 人次</span></td></tr></tbody><tfoot><tr><td colspan="2">合计 · 12 个科室</td><td class="num">913,854</td><td class="num"><span class="share">100.00%</span></td><td class="num">¥322.44</td><td class="num">¥294,658,543.51</td><td><span class="peak-month">12月</span><span class="peak-note">全年峰值 89,302 人次</span></td></tr></tfoot></table></div>
+      <div class="table-note">口径说明：就诊量 = status='已完成' 且通过硬规则 E01–E06、按 visit_id 保留最早有效记录的去重就诊数；已取消、退号、未到诊不计入就诊量与费用。TOP3 科室合计份额 32.60%。</div>
+    </article>
+  </section>
+</main>
+
+<div class="wrap">
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand"><span class="brand-mark"><svg width="22" height="22" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M2 18h7l3-8 5.6 16 3.4-8h11" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.5" cy="8" r="2.2" fill="#ccfbf1"/></svg></span>MedFlow Insight <small>临床分析系统 · 题号 04</small></div>
+      <span class="footer-version">v1.0.0 · 离线自包含 HTML / SVG · 无外部资源</span>
+    </div>
+    <div class="footer-rule"></div>
+    <p><b>指标口径</b>　就诊量仅统计通过技术清洗、按 visit_id 去重且 status='已完成' 的就诊记录；已取消、退号、未到诊保留于事实表用于审计但不计入就诊量与费用。软质量字段（年龄、性别、医保类型）异常时归入“未知”，不丢弃就诊量。</p>
+    <p class="warn"><b>数据声明</b>　全部 1,000,000 行记录由 MedFlow Synth v1（seed 20251012）确定性合成，不含任何真实患者信息；费用、科室权重与季节模式均为教学参数，不可用于真实临床决策、疾病流行推断或医院绩效评价。</p>
+    <p><b>可复核性</b>　同一数据可由 `python -m medflow all` 重建；数仓保留 fact_visit、quarantine_visit、etl_run 与 9 个 mart_* 集市；运行指标见 artifacts/evidence/run_metrics.json。</p>
+  </footer>
+  <div class="page-foot">
+    <span>MedFlow Insight · 江西水利电力大学 大数据综合实训 · 题号 04 基于医疗大数据的临床分析系统</span>
+    <span>合成数据教学项目 · 非真实临床数据 · 看板生成于 2026-12-27 19:22:00</span>
+  </div>
+</div>
+</body>
+</html>

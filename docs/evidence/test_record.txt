@@ -1,0 +1,50 @@
+MedFlow Insight v1.0.0 自动化测试记录
+recorded_at=2026-12-27T19:23:01+08:00
+python=3.13.1 sqlite=3.45.3 platform=Windows-11-10.0.26300-SP0
+command=C:\Users\mine\AppData\Local\Programs\Python\Python313\python.exe -m unittest discover -s tests -v
+exit_code=0
+==============================================================================
+
+[stderr]
+test_age_groups_left_closed_boundaries (test_cleaning.BoundaryRuleTests.test_age_groups_left_closed_boundaries) ... ok
+test_date_boundaries_and_calendar_validation (test_cleaning.BoundaryRuleTests.test_date_boundaries_and_calendar_validation) ... ok
+test_department_normalization_is_whitelist_only (test_cleaning.BoundaryRuleTests.test_department_normalization_is_whitelist_only) ... ok
+test_diagnosis_fallback_is_soft (test_cleaning.BoundaryRuleTests.test_diagnosis_fallback_is_soft) ... ok
+test_duplicate_is_case_insensitive_after_trim (test_cleaning.BoundaryRuleTests.test_duplicate_is_case_insensitive_after_trim) ... ok
+test_fee_boundaries_and_precision (test_cleaning.BoundaryRuleTests.test_fee_boundaries_and_precision) ... ok
+test_required_fields_and_enums (test_cleaning.BoundaryRuleTests.test_required_fields_and_enums) ... ok
+test_time_boundaries_and_normalization (test_cleaning.BoundaryRuleTests.test_time_boundaries_and_normalization) ... ok
+test_alias_whitespace_and_time_money_normalization (test_cleaning.GoldenFixtureTests.test_alias_whitespace_and_time_money_normalization) ... ok
+test_clean_and_completed_totals (test_cleaning.GoldenFixtureTests.test_clean_and_completed_totals) ... ok
+test_department_counts_match_hand_expected (test_cleaning.GoldenFixtureTests.test_department_counts_match_hand_expected) ... ok
+test_first_valid_record_wins_even_if_it_is_not_completed (test_cleaning.GoldenFixtureTests.test_first_valid_record_wins_even_if_it_is_not_completed) ... ok
+test_fixture_shape (test_cleaning.GoldenFixtureTests.test_fixture_shape) ... ok
+test_invalid_first_then_valid_same_visit_id (test_cleaning.GoldenFixtureTests.test_invalid_first_then_valid_same_visit_id) ... ok
+test_reject_row_numbers_codes_and_counts (test_cleaning.GoldenFixtureTests.test_reject_row_numbers_codes_and_counts) ... ok
+test_soft_quality_fields_do_not_drop_records (test_cleaning.GoldenFixtureTests.test_soft_quality_fields_do_not_drop_records) ... ok
+test_all_command_end_to_end_and_evidence (test_cli.CliTests.test_all_command_end_to_end_and_evidence) ... ok
+test_error_is_nonzero_and_actionable (test_cli.CliTests.test_error_is_nonzero_and_actionable) ... ok
+test_help_and_version (test_cli.CliTests.test_help_and_version) ... ok
+test_core_acceptance_department_visits_rendered (test_dashboard.DashboardTests.test_core_acceptance_department_visits_rendered) ... ok
+test_loader_invariants_and_deterministic_render (test_dashboard.DashboardTests.test_loader_invariants_and_deterministic_render) ... ok
+test_missing_database_has_actionable_error (test_dashboard.DashboardTests.test_missing_database_has_actionable_error) ... ok
+test_output_is_self_contained_and_offline (test_dashboard.DashboardTests.test_output_is_self_contained_and_offline) ... ok
+test_quality_panel_reports_real_counts (test_dashboard.DashboardTests.test_quality_panel_reports_real_counts) ... ok
+test_anomalies_are_actually_injected (test_generator.GeneratorTests.test_anomalies_are_actually_injected) ... ok
+test_invalid_rows_arg_and_overwrite_guard (test_generator.GeneratorTests.test_invalid_rows_arg_and_overwrite_guard) ... ok
+test_same_seed_is_byte_identical_and_different_seed_differs (test_generator.GeneratorTests.test_same_seed_is_byte_identical_and_different_seed_differs) ... ok
+test_schema_row_count_and_observation_window (test_generator.GeneratorTests.test_schema_row_count_and_observation_window) ... ok
+test_csv_exports_are_utf8_bom_and_row_counts (test_pipeline.PipelineIntegrationTests.test_csv_exports_are_utf8_bom_and_row_counts) ... ok
+test_fact_table_and_mart_semantics (test_pipeline.PipelineIntegrationTests.test_fact_table_and_mart_semantics) ... ok
+test_metrics_quality_and_invariants (test_pipeline.PipelineIntegrationTests.test_metrics_quality_and_invariants) ... ok
+test_quarantine_audit_rows (test_pipeline.PipelineIntegrationTests.test_quarantine_audit_rows) ... ok
+test_rebuild_is_idempotent_and_atomic (test_pipeline.PipelineIntegrationTests.test_rebuild_is_idempotent_and_atomic) ... ok
+test_run_ledger_and_quality_json_match_database (test_pipeline.PipelineIntegrationTests.test_run_ledger_and_quality_json_match_database) ... ok
+test_secondary_marts_reconcile (test_pipeline.PipelineIntegrationTests.test_secondary_marts_reconcile) ... ok
+test_oracle_matches_hand_expected_on_golden_fixture (test_reference.IndependentOracleTests.test_oracle_matches_hand_expected_on_golden_fixture) ... ok
+test_production_pipeline_matches_independent_oracle_on_synthetic_sample (test_reference.IndependentOracleTests.test_production_pipeline_matches_independent_oracle_on_synthetic_sample) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 1.886s
+
+OK

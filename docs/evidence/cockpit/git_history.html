@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MedFlow Git 版本历史证据</title><style>
+:root{--navy:#0b2545;--ink:#102a43;--soft:#486581;--muted:#7b93a8;--line:#e1edf2;--teal:#0d9488;--teal-dark:#0b5e63;--amber:#d97706;--bg:#edf3f6}
+*{box-sizing:border-box} html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1380px;margin:0 auto;padding:0 28px}
+.hero{position:relative;overflow:hidden;padding:32px 0 78px;color:#fff;background:radial-gradient(600px 300px at 88% 0%,rgba(45,212,191,.3),transparent 68%),radial-gradient(500px 280px at 5% 120%,rgba(56,189,248,.2),transparent 70%),linear-gradient(128deg,#081f38,#0c3350 50%,#0c4a55)}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.6),transparent 95%)}
+.hero .wrap{position:relative;z-index:1}.eyebrow{font-size:11px;letter-spacing:.24em;font-weight:700;color:#99f6e4;margin-bottom:7px}
+h1{margin:0;font-size:32px;line-height:1.3;letter-spacing:.02em}.sub{margin-top:9px;color:#b9d7e3;font-size:13px}.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.chip{padding:6px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#d9fbf5;font-size:12px;font-weight:600}
+.main{padding:24px 0 30px}.grid-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-50px;position:relative;z-index:2}
+.card{background:#fff;border:1px solid rgba(225,237,242,.95);border-radius:20px;box-shadow:0 14px 34px rgba(20,64,86,.08);padding:22px 24px}.m-card{min-height:148px;position:relative;overflow:hidden}
+.m-top{display:flex;justify-content:space-between;align-items:center}.m-id{font-weight:800;color:var(--teal-dark);font-size:14px;letter-spacing:.08em}.done{font-size:11px;font-weight:700;color:#0b766f;background:#d9f5ef;border-radius:999px;padding:4px 10px}
+.m-title{font-size:15px;font-weight:700;margin-top:10px}.m-time{font-size:22px;font-weight:700;margin-top:8px;letter-spacing:-.01em}.m-note{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.55}
+.section{margin-top:22px}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}.card-head h2{margin:0;font-size:19px}.card-sub{font-size:12px;color:var(--muted);margin-top:4px}.pill{padding:5px 12px;border-radius:999px;background:#effaf8;border:1px solid #c9f0e9;color:var(--teal-dark);font-size:11.5px;font-weight:700;white-space:nowrap}
+.progress-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.progress-track{flex:1 1 320px;height:12px;border-radius:999px;background:#e8f1f4;overflow:hidden;min-width:220px}.progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#0f766e,#2dd4bf)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px}th{text-align:left;padding:10px 12px;background:#f6fafb;color:var(--muted);font-size:11px;letter-spacing:.03em;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #eef4f7;color:#334e68;vertical-align:top}td:first-child{white-space:nowrap}.badge{display:inline-block;padding:2px 8px;border-radius:7px;background:#e9f8f5;color:#0b6b65;font-size:11px;font-weight:700;white-space:nowrap}.badge.p0{background:#fff1d9;color:#9a4d06}.badge.p1{background:#eaf4fb;color:#2563a6}.mono{font-family:"Cascadia Mono",Consolas,"Courier New",monospace}.muted{color:var(--muted)}
+.foot{margin-top:18px;padding:14px 4px 4px;color:#7893a6;font-size:11.5px;border-top:1px dashed #d5e4ea;line-height:1.8}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+
+html,body{background:#071726!important} body{color:#e6f1f6}
+.hero{background:radial-gradient(600px 300px at 90% 0%,rgba(45,212,191,.22),transparent 68%),linear-gradient(128deg,#06182b,#0b2b3d 58%,#0b3c44);padding-bottom:52px}
+.main{padding-top:0}.terminal{background:#04111d;border:1px solid rgba(148,197,214,.18);border-radius:18px;box-shadow:0 22px 50px rgba(0,0,0,.3);overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:9px;padding:13px 18px;background:rgba(255,255,255,.045);border-bottom:1px solid rgba(148,197,214,.12)}.tdot{width:10px;height:10px;border-radius:50%;background:#f87171}.tdot.y{background:#fbbf24}.tdot.g{background:#34d399}
+.term-title{margin-left:8px;font:11.5px "Cascadia Mono",Consolas,monospace;color:#7fa8bb}.term-body{padding:22px 24px 24px;font:14px/1.95 "Cascadia Mono",Consolas,"Microsoft YaHei",monospace;color:#cbe3ed;white-space:pre-wrap;overflow-wrap:anywhere}
+.prompt{color:#5eead4;font-weight:700}.cmd{color:#e6f6fa}.path{color:#fde68a}.section{margin-top:20px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:rgba(12,42,58,.92);border:1px solid rgba(148,197,214,.16);box-shadow:none;color:#d8edf4}.card h3{margin:0 0 4px;font-size:16px;color:#f0fbff}.card .sub{font-size:12px;color:#8ab4c6;margin-bottom:14px}
+.diff{font:12.3px/1.8 "Cascadia Mono",Consolas,"Microsoft YaHei",monospace;background:#04111d;border:1px solid rgba(148,197,214,.13);border-radius:12px;padding:12px 14px;overflow-wrap:anywhere}.del{color:#fca5a5;background:rgba(248,113,113,.08);display:block}.add{color:#86efac;background:rgba(52,211,153,.08);display:block}.ctx{color:#8faebc;display:block}
+.stat-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}.stat{flex:1;min-width:132px;padding:10px 12px;border-radius:11px;background:rgba(255,255,255,.045);border:1px solid rgba(148,197,214,.11)}.stat b{display:block;font-size:20px;color:#5eead4}.stat.red b{color:#fbbf24}.stat span{font-size:11px;color:#91b4c5}
+.diffsum{font:11.5px/1.8 "Cascadia Mono",Consolas,monospace;color:#9ec2d2;margin-top:11px}.foot{color:#7297aa;border-top:1px dashed rgba(148,197,214,.18)}
+</style></head><body>
+<header class="hero"><div class="wrap"><div class="eyebrow">MEDFLOW INSIGHT · VERSION CONTROL EVIDENCE</div><h1>Git 版本历史与关键改动</h1>
+<div class="sub">仓库真实提交 / 标签 / 差异统计 · 作者：mine（本机仓库局部配置）· 时间：2026-12-27（Asia/Shanghai）</div>
+<div class="chips"><span class="chip">Git for Windows 2.54.0</span><span class="chip">branch main</span><span class="chip">7 个里程碑/版本标签</span><span class="chip">37/37 tests OK</span></div></div></header>
+<main class="wrap main">
+<div class="terminal"><div class="term-bar"><span class="tdot"></span><span class="tdot y"></span><span class="tdot g"></span><span class="term-title">medflow-insight — git log</span></div>
+<div class="term-body"><span class="prompt">PS <span class="path">medflow-insight&gt;</span></span> <span class="cmd">git log --graph --decorate --oneline --all</span>
+
+* <span style="color:#fbbf24;font-weight:700">af9b382</span> (HEAD -&gt; main) perf: 集市聚合强制顺序扫描，消除大样本索引回表导致的超线性；新增对比/复测实验
+* <span style="color:#fbbf24;font-weight:700">2e06b2a</span> <span style="color:#5eead4;font-weight:600">(tag: m3-core)</span> fix: 关键改动——仅将已完成就诊计入科室就诊量，并补齐黄金样例/独立对账回归
+* <span style="color:#fbbf24;font-weight:700">61cf90c</span> <span style="color:#5eead4;font-weight:600">(tag: m3-baseline)</span> feat: 实现流式清洗、SQLite 数仓、指标集市与离线看板初版（M3 基线）
+* <span style="color:#fbbf24;font-weight:700">47f5872</span> feat(data): 实现 MedFlow Synth v1 确定性合成数据生成器
+* <span style="color:#fbbf24;font-weight:700">24dd89e</span> <span style="color:#5eead4;font-weight:600">(tag: m2-design)</span> docs: 完成需求规格、总体设计与详细设计（M2）
+* <span style="color:#fbbf24;font-weight:700">b6440f2</span> <span style="color:#5eead4;font-weight:600">(tag: m1-kickoff)</span> chore: 初始化 MedFlow Insight 仓库与 M1 立项基线</div></div>
+<section class="grid2 section">
+<article class="card"><h3>关键口径改动 · <span class="mono" style="color:#fbbf24">2e06b2a</span></h3><div class="sub">仅将已完成就诊计入科室就诊量，并补齐黄金样例 / 独立对账回归</div>
+<div class="diff"><span class="ctx">  medflow/cleaning.py  VisitCleaner.clean()</span><span class="del">- is_completed=1,</span><span class="add">+ is_completed=1 if status == COMPLETED_STATUS else 0,</span></div>
+<div class="stat-row"><div class="stat"><b>−58,634</b><span>初版多计的未完成记录</span></div><div class="stat red"><b>+6.42%</b><span>初版相对正确完成量高估</span></div><div class="stat"><b>37 / 37</b><span>回归测试通过</span></div></div>
+<div class="diffsum">9 files changed, 840 insertions(+), 2 deletions(-) · 生产语义一行 + 测试/夹具 840 行</div></article>
+<article class="card"><h3>查询计划性能优化 · <span class="mono" style="color:#fbbf24">af9b382</span></h3><div class="sub">集市聚合显式 NOT INDEXED，消除大样本二级索引逐行回表</div>
+<div class="diff"><span class="ctx">  medflow/sql/marts.sql</span><span class="del">- FROM fact_visit</span><span class="add">+ FROM fact_visit NOT INDEXED</span></div>
+<div class="stat-row"><div class="stat"><b>76.82 → 55.92 s</b><span>2M 行 ETL 耗时 · −27.21%</span></div><div class="stat"><b>−44.24%</b><span>2M 索引与集市阶段降幅</span></div><div class="stat"><b>不变</b><span>完成 1,827,648 · 口径/结果一致</span></div></div>
+<div class="diffsum">预登记预测 → 复测失准(7/10) → 根因剖析 → 优化复测(9/10) · 失败证据同样保留</div></article>
+</section>
+<div class="foot">本页由 tools/build_cockpit.py 调用真实 `git log --graph --decorate --oneline --all` / `git show` 渲染；截图时点见报告说明，后续文档与发布提交可在最终仓库继续 `git log` 复核。</div>
+</main></body></html>

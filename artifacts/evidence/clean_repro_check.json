@@ -1,0 +1,68 @@
+{
+  "check": "clean-copy reproduction per docs/06 runbook (isolated build/clean_repro copy; no data/raw, build, artifacts copied)",
+  "checked_at": "2026-12-27T19:45:22+08:00",
+  "copy_root_relative": "build/clean_repro/medflow-insight",
+  "command": "python -m medflow all",
+  "returncode": 0,
+  "wall_seconds_including_process_start": 33.412,
+  "clean_run_timings": {
+    "run_started_at": "2026-12-27T19:44:51+08:00",
+    "run_finished_at": "2026-12-27T19:45:18+08:00",
+    "phases_seconds": {
+      "extract_clean_load": 15.0285,
+      "indexes_and_marts": 12.1753,
+      "insert_run_ledger": 0.0228,
+      "export_csv": 0.0109,
+      "total_to_commit": 27.2544
+    },
+    "throughput": {
+      "raw_rows_per_second_total": 36691.3,
+      "clean_rows_per_second_etl": 64709.4,
+      "raw_mb_per_second_total": 3.61
+    },
+    "pipeline_seconds": 27.2375,
+    "all_seconds": 33.0542
+  },
+  "generation": {
+    "generator": "medflow-synth-v1",
+    "seed": 20251012,
+    "rows": 1000000,
+    "bytes": 98405737,
+    "sha256": "bf202a781d8b8c6604edfdd7b8e6699ff713d062db0af85708490a59e32f5cff",
+    "elapsed_seconds": 5.0809,
+    "throughput_rows_per_second": 196815.6,
+    "output_file": "data\\raw\\visits_raw.csv",
+    "metadata_file": "data\\raw\\visits_raw.meta.json"
+  },
+  "raw_sha256": "bf202a781d8b8c6604edfdd7b8e6699ff713d062db0af85708490a59e32f5cff",
+  "raw_sha256_matches_final": true,
+  "data_quality_exactly_equal_to_final": true,
+  "exported_csv_row_counts_equal": true,
+  "all_nine_csv_bytes_equal_to_final": {
+    "age_groups.csv": true,
+    "daily_visits.csv": true,
+    "department_visits.csv": true,
+    "gender_visits.csv": true,
+    "hourly_visits.csv": true,
+    "insurance_visits.csv": true,
+    "monthly_department.csv": true,
+    "monthly_visits.csv": true,
+    "quality_rejections.csv": true
+  },
+  "all_csv_equal": true,
+  "all_csv_equal_sha256_department": "473cba14981d792c0ef8f4da5dd44b84ef9360908da25451efc2c9d5ba4d8d43",
+  "dashboard_html_bytes_equal_to_final": false,
+  "completed_rows": 913854,
+  "invariants": {
+    "raw_eq_clean_plus_rejected": true,
+    "clean_eq_completed_plus_excluded": true,
+    "sum_rejections_eq_rejected": true,
+    "mart_total_eq_completed": true
+  },
+  "tests_returncode": 0,
+  "tests_summary": [
+    "Ran 37 tests in 3.027s",
+    "OK"
+  ],
+  "note": "Dashboard HTML generated_at/finished_at may differ if clean run crosses a second boundary; timings differ by machine load. Counts, SHA-256, CSV bytes are the reproducibility contract."
+}

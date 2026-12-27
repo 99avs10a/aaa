@@ -1,0 +1,259 @@
+{
+  "experiment": "变更条件（规模×2，同 seed）与扩展性复测",
+  "generated_at": "2026-12-27T19:24:42+08:00",
+  "prediction_file": "docs/evidence/prediction_before_retest.json",
+  "prediction_recorded_at": "2026-12-27T19:20:00+08:00",
+  "seed": 20251012,
+  "cases": [
+    {
+      "rows": 1000000,
+      "seed": 20251012,
+      "source": "default run (already measured before prediction)",
+      "generation_seconds": 4.8187,
+      "etl_total_seconds": 26.5962,
+      "pipeline_wall_seconds": 26.5656,
+      "all_seconds": 32.0227,
+      "extract_clean_load_seconds": 14.7442,
+      "indexes_and_marts_seconds": 11.7879,
+      "csv_export_seconds": 0.0096,
+      "clean_rows": 972488,
+      "rejected_rows": 27512,
+      "completed_rows": 913854,
+      "excluded_rows": 58634,
+      "clean_pass_rate_pct": 97.2488,
+      "completed_retention_pct": 91.3854,
+      "completion_rate_of_clean_pct": 93.9707,
+      "excluded_share_of_clean_pct": 6.0293,
+      "warehouse_bytes": 211460096,
+      "warehouse_mb": 211.46,
+      "raw_bytes": 98405737,
+      "raw_sha256": "bf202a781d8b8c6604edfdd7b8e6699ff713d062db0af85708490a59e32f5cff",
+      "busiest_department": "呼吸内科",
+      "completed_rows_dashboard": 913854,
+      "all_invariants": true,
+      "rejections": {
+        "E01": 6720,
+        "E02": 1989,
+        "E03": 4378,
+        "E04": 816,
+        "E05": 2020,
+        "E06": 1543,
+        "E07": 10046
+      },
+      "raw_rows_per_second_total": 37599.4,
+      "end_to_end_rows_per_second": 31227.9
+    },
+    {
+      "rows": 250000,
+      "seed": 20251012,
+      "source": "changed-condition retest via python -m medflow all",
+      "generation_seconds": 1.2263,
+      "etl_total_seconds": 5.2161,
+      "pipeline_wall_seconds": 5.1984,
+      "all_seconds": 6.6704,
+      "extract_clean_load_seconds": 3.6672,
+      "indexes_and_marts_seconds": 1.5158,
+      "csv_export_seconds": 0.0092,
+      "clean_rows": 243175,
+      "rejected_rows": 6825,
+      "completed_rows": 228508,
+      "excluded_rows": 14667,
+      "clean_pass_rate_pct": 97.27,
+      "completed_retention_pct": 91.4032,
+      "completion_rate_of_clean_pct": 93.9685,
+      "excluded_share_of_clean_pct": 6.0315,
+      "warehouse_bytes": 52752384,
+      "warehouse_mb": 52.75,
+      "raw_bytes": 24601157,
+      "raw_sha256": "f4cd4fed2d9b8188c1a35618bd83eb1b6e344d572c13606154c5cc26eae8820f",
+      "busiest_department": "呼吸内科",
+      "completed_rows_dashboard": 228508,
+      "all_invariants": true,
+      "rejections": {
+        "E01": 1625,
+        "E02": 509,
+        "E03": 1058,
+        "E04": 196,
+        "E05": 514,
+        "E06": 361,
+        "E07": 2562
+      },
+      "raw_rows_per_second_total": 47928.3,
+      "end_to_end_rows_per_second": 37479.1,
+      "outer_wall_seconds_including_process_start": 6.757,
+      "peak_month": "2025-12",
+      "dashboard_file_exists": true,
+      "dashboard_completed_rows": 228508
+    },
+    {
+      "rows": 500000,
+      "seed": 20251012,
+      "source": "changed-condition retest via python -m medflow all",
+      "generation_seconds": 2.4747,
+      "etl_total_seconds": 10.9241,
+      "pipeline_wall_seconds": 10.9049,
+      "all_seconds": 13.7555,
+      "extract_clean_load_seconds": 7.2766,
+      "indexes_and_marts_seconds": 3.6079,
+      "csv_export_seconds": 0.009,
+      "clean_rows": 486371,
+      "rejected_rows": 13629,
+      "completed_rows": 457138,
+      "excluded_rows": 29233,
+      "clean_pass_rate_pct": 97.2742,
+      "completed_retention_pct": 91.4276,
+      "completion_rate_of_clean_pct": 93.9896,
+      "excluded_share_of_clean_pct": 6.0104,
+      "warehouse_bytes": 105656320,
+      "warehouse_mb": 105.66,
+      "raw_bytes": 49204720,
+      "raw_sha256": "5da61ed15b46bad6fad142beb05a3cf4af20871b849f557e1f57cd4f3d3a44b6",
+      "busiest_department": "呼吸内科",
+      "completed_rows_dashboard": 457138,
+      "all_invariants": true,
+      "rejections": {
+        "E01": 3285,
+        "E02": 988,
+        "E03": 2165,
+        "E04": 433,
+        "E05": 1019,
+        "E06": 765,
+        "E07": 4974
+      },
+      "raw_rows_per_second_total": 45770.3,
+      "end_to_end_rows_per_second": 36349.0,
+      "outer_wall_seconds_including_process_start": 13.842,
+      "peak_month": "2025-12",
+      "dashboard_file_exists": true,
+      "dashboard_completed_rows": 457138
+    },
+    {
+      "rows": 2000000,
+      "seed": 20251012,
+      "source": "changed-condition retest via python -m medflow all",
+      "generation_seconds": 9.9061,
+      "etl_total_seconds": 55.9164,
+      "pipeline_wall_seconds": 55.8538,
+      "all_seconds": 67.1069,
+      "extract_clean_load_seconds": 29.6389,
+      "indexes_and_marts_seconds": 26.0872,
+      "csv_export_seconds": 0.0089,
+      "clean_rows": 1944810,
+      "rejected_rows": 55190,
+      "completed_rows": 1827648,
+      "excluded_rows": 117162,
+      "clean_pass_rate_pct": 97.2405,
+      "completed_retention_pct": 91.3824,
+      "completion_rate_of_clean_pct": 93.9757,
+      "excluded_share_of_clean_pct": 6.0243,
+      "warehouse_bytes": 423079936,
+      "warehouse_mb": 423.08,
+      "raw_bytes": 196810356,
+      "raw_sha256": "bacf14a27de8947d66293aaa7f7abbaf93b334d8815002a2b68c71c4c8fa07b0",
+      "busiest_department": "呼吸内科",
+      "completed_rows_dashboard": 1827648,
+      "all_invariants": true,
+      "rejections": {
+        "E01": 13461,
+        "E02": 3915,
+        "E03": 8866,
+        "E04": 1661,
+        "E05": 4062,
+        "E06": 3057,
+        "E07": 20168
+      },
+      "raw_rows_per_second_total": 35767.7,
+      "end_to_end_rows_per_second": 29803.2,
+      "outer_wall_seconds_including_process_start": 67.198,
+      "peak_month": "2025-12",
+      "dashboard_file_exists": true,
+      "dashboard_completed_rows": 1827648,
+      "first_1m_bytes_equal_baseline_1m_file": true,
+      "first_1m_sha256": "bf202a781d8b8c6604edfdd7b8e6699ff713d062db0af85708490a59e32f5cff"
+    }
+  ],
+  "prediction_checks": [
+    {
+      "metric": "2M generation_seconds",
+      "actual": 9.9061,
+      "predicted_range": [
+        10.0,
+        11.0
+      ],
+      "hit": false
+    },
+    {
+      "metric": "2M etl_total_seconds",
+      "actual": 55.9164,
+      "predicted_range": [
+        52.0,
+        57.0
+      ],
+      "hit": true
+    },
+    {
+      "metric": "2M all_seconds",
+      "actual": 67.1069,
+      "predicted_range": [
+        63.0,
+        69.0
+      ],
+      "hit": true
+    },
+    {
+      "metric": "2M clean_pass_rate_pct",
+      "actual": 97.2405,
+      "predicted_range": [
+        97.15,
+        97.35
+      ],
+      "hit": true
+    },
+    {
+      "metric": "2M completed_retention_pct",
+      "actual": 91.3824,
+      "predicted_range": [
+        91.25,
+        91.55
+      ],
+      "hit": true
+    },
+    {
+      "metric": "2M excluded_share_of_clean_pct",
+      "actual": 6.0243,
+      "predicted_range": [
+        5.95,
+        6.1
+      ],
+      "hit": true
+    },
+    {
+      "metric": "2M warehouse_mb",
+      "actual": 423.08,
+      "predicted_range": [
+        415.0,
+        450.0
+      ],
+      "hit": true
+    },
+    {
+      "metric": "2M departments",
+      "actual": 12,
+      "predicted": 12,
+      "hit": true
+    },
+    {
+      "metric": "2M busiest_department",
+      "actual": "呼吸内科",
+      "predicted": "呼吸内科",
+      "hit": true
+    },
+    {
+      "metric": "2M peak_month",
+      "actual": "2025-12",
+      "predicted": "2025-12",
+      "hit": true
+    }
+  ],
+  "all_predictions_hit": false
+}

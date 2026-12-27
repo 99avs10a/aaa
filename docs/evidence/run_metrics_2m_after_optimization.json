@@ -1,0 +1,168 @@
+{
+  "pipeline_version": "1.0.0",
+  "generator_version": "medflow-synth-v1",
+  "run_started_at": "2026-12-27T19:23:45+08:00",
+  "run_finished_at": "2026-12-27T19:24:41+08:00",
+  "environment": {
+    "python": "3.13.1",
+    "implementation": "CPython",
+    "sqlite": "3.45.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "cpu_count": 32
+  },
+  "input": {
+    "file": "visits_raw.csv",
+    "bytes": 196810356,
+    "sha256": "bacf14a27de8947d66293aaa7f7abbaf93b334d8815002a2b68c71c4c8fa07b0",
+    "rows": 2000000,
+    "generator": "medflow-synth-v1",
+    "seed": 20251012,
+    "metadata_sha_matches": true
+  },
+  "warehouse": {
+    "file": "warehouse.sqlite3",
+    "bytes": 423079936,
+    "table_row_counts": {
+      "fact_visit": 1944810,
+      "quarantine_visit": 55190,
+      "etl_run": 1,
+      "mart_department_visits": 12,
+      "mart_monthly_visits": 12,
+      "mart_monthly_department": 144,
+      "mart_daily_visits": 365,
+      "mart_hourly_visits": 24,
+      "mart_age_groups": 5,
+      "mart_gender_visits": 3,
+      "mart_insurance_visits": 5,
+      "mart_kpis": 1,
+      "etl_reject_stats": 7
+    }
+  },
+  "phases_seconds": {
+    "extract_clean_load": 29.6389,
+    "indexes_and_marts": 26.0872,
+    "insert_run_ledger": 0.1188,
+    "export_csv": 0.0089,
+    "total_to_commit": 55.9164
+  },
+  "throughput": {
+    "raw_rows_per_second_total": 35767.7,
+    "clean_rows_per_second_etl": 65616.9,
+    "raw_mb_per_second_total": 3.52
+  },
+  "exported_csv_rows": {
+    "department_visits.csv": 12,
+    "monthly_visits.csv": 12,
+    "monthly_department.csv": 144,
+    "daily_visits.csv": 365,
+    "hourly_visits.csv": 24,
+    "age_groups.csv": 5,
+    "gender_visits.csv": 3,
+    "insurance_visits.csv": 5,
+    "quality_rejections.csv": 7
+  },
+  "data_quality": {
+    "raw_rows": 2000000,
+    "rejected_rows": 55190,
+    "clean_rows": 1944810,
+    "completed_rows": 1827648,
+    "excluded_non_completed_rows": 117162,
+    "departments_in_data": 12,
+    "reject_rate_pct": 2.7595,
+    "clean_pass_rate_pct": 97.2405,
+    "completion_rate_of_clean_pct": 93.9757,
+    "completed_retention_of_raw_pct": 91.3824,
+    "rejections": [
+      {
+        "code": "E01",
+        "label": "必填字段缺失",
+        "count": 13461,
+        "share_of_raw_pct": 0.6731
+      },
+      {
+        "code": "E02",
+        "label": "科室无法映射",
+        "count": 3915,
+        "share_of_raw_pct": 0.1958
+      },
+      {
+        "code": "E03",
+        "label": "日期非法或超出观察窗",
+        "count": 8866,
+        "share_of_raw_pct": 0.4433
+      },
+      {
+        "code": "E04",
+        "label": "时间格式非法",
+        "count": 1661,
+        "share_of_raw_pct": 0.083
+      },
+      {
+        "code": "E05",
+        "label": "就诊类型或状态不在枚举内",
+        "count": 4062,
+        "share_of_raw_pct": 0.2031
+      },
+      {
+        "code": "E06",
+        "label": "费用非法或越界",
+        "count": 3057,
+        "share_of_raw_pct": 0.1529
+      },
+      {
+        "code": "E07",
+        "label": "重复就诊号（保留最早有效记录）",
+        "count": 20168,
+        "share_of_raw_pct": 1.0084
+      }
+    ],
+    "soft_quality": {
+      "dept_normalized_rows": 39232,
+      "age_missing_rows": 11880,
+      "age_invalid_rows": 5847,
+      "age_imputed_rows": 17727,
+      "gender_missing_rows": 7866,
+      "gender_invalid_rows": 1975,
+      "gender_imputed_rows": 9841,
+      "insurance_missing_rows": 7993,
+      "insurance_invalid_rows": 4023,
+      "insurance_imputed_rows": 12016,
+      "diagnosis_fallback_rows": 0
+    },
+    "clean_status_counts": {
+      "已完成": 1827648,
+      "已取消": 48786,
+      "退号": 39004,
+      "未到诊": 29372
+    },
+    "invariants": {
+      "raw_eq_clean_plus_rejected": true,
+      "clean_eq_completed_plus_excluded": true,
+      "sum_rejections_eq_rejected": true,
+      "mart_total_eq_completed": true
+    }
+  },
+  "generation": {
+    "generator": "medflow-synth-v1",
+    "seed": 20251012,
+    "rows": 2000000,
+    "bytes": 196810356,
+    "sha256": "bacf14a27de8947d66293aaa7f7abbaf93b334d8815002a2b68c71c4c8fa07b0",
+    "elapsed_seconds": 9.9061,
+    "throughput_rows_per_second": 201895.8,
+    "output_file": "C:\\Users\\mine\\Documents\\deepseek-harness\\default-workspace\\medflow-insight\\build\\scaling\\2000000_20251012\\visits_raw.csv",
+    "metadata_file": "C:\\Users\\mine\\Documents\\deepseek-harness\\default-workspace\\medflow-insight\\build\\scaling\\2000000_20251012\\visits_raw.meta.json"
+  },
+  "pipeline_seconds": 55.8538,
+  "all_seconds": 67.1069,
+  "dashboard": {
+    "file": "C:\\Users\\mine\\Documents\\deepseek-harness\\default-workspace\\medflow-insight\\build\\scaling\\2000000_20251012\\artifacts\\dashboard\\index.html",
+    "bytes": 104358,
+    "departments": 12,
+    "months": 12,
+    "completed_visits": 1827648
+  },
+  "end_to_end_throughput_rows_per_second": 29803.2
+}

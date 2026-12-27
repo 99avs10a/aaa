@@ -1,0 +1,5 @@
+# MedFlow Insight 运行时依赖清单
+# 运行时仅使用 Python 3.11+ 标准库（sqlite3 / csv / json / decimal / argparse / html 等）。
+# 不依赖任何第三方运行时包；离线环境可直接运行。
+# 实测解释器：CPython 3.13.1 (Windows AMD64)，SQLite 3.45.3。
+

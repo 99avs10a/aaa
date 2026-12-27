@@ -1,0 +1,130 @@
+{
+  "experiment": "DR-01: SQLite 流式管线 vs pandas 内存向量化原型",
+  "input": {
+    "file": "visits_raw.csv",
+    "rows": 1000000,
+    "bytes": 98405737,
+    "sha256": "bf202a781d8b8c6604edfdd7b8e6699ff713d062db0af85708490a59e32f5cff"
+  },
+  "engines": {
+    "sqlite": {
+      "engine": "sqlite_stream",
+      "runtime": {
+        "python": "3.13.1",
+        "sqlite": "3.45.3",
+        "third_party_runtime_dependencies": []
+      },
+      "scope": "读取脏 CSV → 逐行硬/软规则清洗与去重 → SQLite 持久化 fact/quarantine/marts → UTF-8 CSV 导出",
+      "raw_rows": 1000000,
+      "clean_rows": 972488,
+      "rejected_rows": 27512,
+      "completed_rows": 913854,
+      "excluded_rows": 58634,
+      "dept_visits": {
+        "儿科": 93762,
+        "内分泌科": 67170,
+        "呼吸内科": 107239,
+        "妇产科": 71762,
+        "心血管内科": 96989,
+        "普通外科": 62869,
+        "消化内科": 85532,
+        "皮肤科": 65192,
+        "眼科": 60052,
+        "神经内科": 71667,
+        "耳鼻喉科": 54686,
+        "骨科": 76934
+      },
+      "reject_counts": {
+        "E01": 6720,
+        "E02": 1989,
+        "E03": 4378,
+        "E04": 816,
+        "E05": 2020,
+        "E06": 1543,
+        "E07": 10046
+      },
+      "status_counts": {
+        "已完成": 913854,
+        "已取消": 24419,
+        "退号": 19567,
+        "未到诊": 14648
+      },
+      "method_seconds": 27.5622,
+      "peak_working_set_mb": 348.7,
+      "warehouse_bytes": 211460096,
+      "pipeline_version": "1.0.0",
+      "phase_seconds": {
+        "extract_clean_load": 15.3531,
+        "indexes_and_marts": 12.014,
+        "insert_run_ledger": 0.0233,
+        "export_csv": 0.0088,
+        "total_to_commit": 27.4456
+      }
+    },
+    "pandas": {
+      "engine": "pandas_memory",
+      "runtime": {
+        "python": "3.13.1",
+        "pandas": "3.0.3",
+        "numpy": "2.5.0"
+      },
+      "scope": "读取脏 CSV → pandas 向量化规则清洗与去重 → 内存分组得到相同科室完成量（原型，不落数仓、不导出、不做性别/医保等衍生集市）",
+      "raw_rows": 1000000,
+      "clean_rows": 972488,
+      "rejected_rows": 27512,
+      "completed_rows": 913854,
+      "excluded_rows": 58634,
+      "dept_visits": {
+        "儿科": 93762,
+        "内分泌科": 67170,
+        "呼吸内科": 107239,
+        "妇产科": 71762,
+        "心血管内科": 96989,
+        "普通外科": 62869,
+        "消化内科": 85532,
+        "皮肤科": 65192,
+        "眼科": 60052,
+        "神经内科": 71667,
+        "耳鼻喉科": 54686,
+        "骨科": 76934
+      },
+      "reject_counts": {
+        "E01": 6720,
+        "E02": 1989,
+        "E03": 4378,
+        "E04": 816,
+        "E05": 2020,
+        "E06": 1543,
+        "E07": 10046
+      },
+      "status_counts": {
+        "已完成": 913854,
+        "已取消": 24419,
+        "退号": 19567,
+        "未到诊": 14648
+      },
+      "method_seconds": 5.416,
+      "peak_working_set_mb": 670.25,
+      "import_seconds_before_method": 0.0,
+      "pandas_dtype_backend_note": "pandas 3.0.3 / numpy 2.5.0；未启用可选 pyarrow 后端"
+    }
+  },
+  "consistency": {
+    "raw_rows": true,
+    "clean_rows": true,
+    "rejected_rows": true,
+    "completed_rows": true,
+    "excluded_rows": true,
+    "reject_counts_equal": true,
+    "dept_visits_equal": true,
+    "status_counts_equal": true
+  },
+  "all_results_identical": true,
+  "sqlite_speed_vs_pandas": 0.197,
+  "pandas_peak_memory_vs_sqlite": 1.922,
+  "notes": [
+    "sqlite_stream 计时与内存包含生产级全流程（含落盘、索引、9 个集市/账本与 CSV 导出）；pandas_memory 仅为同口径读取/清洗/聚合原型，范围更窄。",
+    "因此耗时差不能简单解释为引擎本身快慢；结论需同时考虑依赖、可审计性、输出范围与峰值内存。",
+    "peak_working_set_mb 为操作系统报告的进程峰值工作集，包含解释器及已导入库。"
+  ]
+}

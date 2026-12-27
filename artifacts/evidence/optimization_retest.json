@@ -1,0 +1,118 @@
+{
+  "experiment": "DR-01 后续：AI 线性性能预测失准的根因定位与 SQL 查询计划优化复测",
+  "recorded_at": "2026-12-27T19:24:59+08:00",
+  "original_preregistered_prediction": "docs/evidence/prediction_before_retest.json",
+  "original_retest_evidence": "artifacts/evidence/scaling_retest_before_optimization.json",
+  "note_on_original_retest": "原始复测在优化前代码上执行，预测命中 7/10；三项耗时预测未命中，原预测与结果均保留。",
+  "root_cause": {
+    "observation": "2M 相对 1M：extract_clean_load 仅 1.993×（近似线性），indexes_and_marts 却达 4.293×，是总耗时偏差主因。",
+    "sqlite_query_plans_before_optimization": {
+      "department_group": [
+        "SCAN fact_visit USING INDEX idx_fact_dept_completed"
+      ],
+      "daily_group": [
+        "SCAN fact_visit USING INDEX idx_fact_date_completed"
+      ]
+    },
+    "explanation": "二级索引仅覆盖 department/is_completed 或 visit_date/is_completed，不含 SUM/AVG 所需 fee_cents 等列；SQLite 仍选择 SCAN fact_visit USING INDEX 并逐行回表，聚合规模增大后随机回表与缓存压力使阶段超线性。",
+    "profile_on_2m_copy_before_fix_seconds": {
+      "idx_fact_dept_completed": 2.134,
+      "idx_fact_date_completed": 2.195,
+      "idx_quarantine_code": 0.036,
+      "mart_department_visits": 13.552,
+      "mart_monthly_visits": 1.993,
+      "mart_monthly_department": 7.561,
+      "mart_daily_visits": 9.584,
+      "mart_hourly_visits": 1.911,
+      "mart_age_groups": 1.429,
+      "mart_gender_visits": 1.036,
+      "mart_insurance_visits": 1.418,
+      "mart_kpis": 1.684,
+      "etl_reject_stats": 0.003,
+      "ANALYZE": 0.376,
+      "total": 44.912
+    }
+  },
+  "change": "medflow/sql/marts.sql 中所有对 fact_visit 的集市聚合显式加 NOT INDEXED，强制顺序全表扫描；二级索引保留给后续按科室/日期过滤。聚合口径与代码逻辑未改。",
+  "comparison": {
+    "1m_before_optimization": {
+      "generation_seconds": 5.1001,
+      "extract_seconds": 14.9929,
+      "indexes_and_marts_seconds": 10.8973,
+      "etl_total_seconds": 25.943,
+      "all_seconds": 31.6719,
+      "quality": {
+        "raw_rows": 1000000,
+        "clean_rows": 972488,
+        "rejected_rows": 27512,
+        "completed_rows": 913854,
+        "excluded_rows": 58634,
+        "clean_pass_rate_pct": 97.2488,
+        "completed_retention_pct": 91.3854
+      },
+      "warehouse_mb": 211.46
+    },
+    "1m_final_optimized": {
+      "generation_seconds": 4.8187,
+      "extract_seconds": 14.7442,
+      "indexes_and_marts_seconds": 11.7879,
+      "etl_total_seconds": 26.5962,
+      "all_seconds": 32.0227,
+      "quality": {
+        "raw_rows": 1000000,
+        "clean_rows": 972488,
+        "rejected_rows": 27512,
+        "completed_rows": 913854,
+        "excluded_non_completed_rows": 58634,
+        "clean_pass_rate_pct": 97.2488,
+        "completed_retention_of_raw_pct": 91.3854
+      },
+      "warehouse_mb": 211.46
+    },
+    "2m_before_optimization": {
+      "extract_seconds": 29.8791,
+      "indexes_and_marts_seconds": 46.787,
+      "etl_total_seconds": 76.8183,
+      "all_seconds": 87.9852,
+      "quality": {
+        "raw_rows": 2000000,
+        "clean_rows": 1944810,
+        "rejected_rows": 55190,
+        "completed_rows": 1827648,
+        "excluded_rows": 117162,
+        "clean_pass_rate_pct": 97.2405,
+        "completed_retention_pct": 91.3824
+      },
+      "warehouse_mb": 423.08
+    },
+    "2m_after_optimization": {
+      "extract_seconds": 29.6389,
+      "indexes_and_marts_seconds": 26.0872,
+      "etl_total_seconds": 55.9164,
+      "quality": {
+        "raw_rows": 2000000,
+        "clean_rows": 1944810,
+        "rejected_rows": 55190,
+        "completed_rows": 1827648,
+        "excluded_non_completed_rows": 117162,
+        "clean_pass_rate_pct": 97.2405,
+        "completed_retention_of_raw_pct": 91.3824
+      },
+      "warehouse_mb": 423.08,
+      "raw_rows": 2000000,
+      "completed_matches_before": true,
+      "invariants": {
+        "raw_eq_clean_plus_rejected": true,
+        "clean_eq_completed_plus_excluded": true,
+        "sum_rejections_eq_rejected": true,
+        "mart_total_eq_completed": true
+      }
+    }
+  },
+  "improvement_2m": {
+    "etl_total_reduction_seconds": 20.902,
+    "etl_total_reduction_pct": 27.21,
+    "indexes_and_marts_reduction_pct": 44.24
+  },
+  "interpretation": "优化显著改善 2M 规模（ETL 76.818→55.916 s，-27.21%；索引与集市阶段 -44.24%），1M 规模因强制顺序扫描略慢约 2.5%（25.943→26.596 s）；最终版本选择对大中规模更稳健的顺序扫描集市。原始预测仍记为未完全命中，不修改预测文件；优化后按原预登记区间复测命中 9/10，仅生成耗时 9.906 s 略低于预测下限 10.0 s（偏差 -0.94%，对结果无影响）。"
+}

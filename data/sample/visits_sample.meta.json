@@ -1,0 +1,41 @@
+{
+  "generator": "medflow-synth-v1",
+  "synthetic_only": true,
+  "seed": 20251012,
+  "rows": 500,
+  "raw_columns": [
+    "visit_id",
+    "patient_id",
+    "department",
+    "visit_date",
+    "visit_time",
+    "visit_type",
+    "status",
+    "age",
+    "gender",
+    "insurance_type",
+    "diagnosis_code",
+    "fee"
+  ],
+  "observation_window": [
+    "2025-01-01",
+    "2025-12-31"
+  ],
+  "out_file": "visits_sample.csv",
+  "bytes": 49332,
+  "sha256": "2361c1240200afa5d034d35865cd274ff6c9a0b37b5d09b28891919f4d5bcbd2",
+  "injected_anomalies": {
+    "inj_date_out_of_window": 2,
+    "inj_dept_alias": 5,
+    "inj_dept_whitespace": 8,
+    "inj_duplicate": 6,
+    "inj_invalid_date": 2,
+    "inj_invalid_gender": 1,
+    "inj_invalid_time": 1,
+    "inj_missing_age": 4,
+    "inj_missing_gender": 1,
+    "inj_missing_required": 1,
+    "inj_negative_fee": 1,
+    "inj_unknown_department": 1
+  }
+}

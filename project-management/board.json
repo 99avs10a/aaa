@@ -1,0 +1,210 @@
+{
+  "project": "MedFlow Insight",
+  "topic": "题号04 基于医疗大数据的临床分析系统",
+  "tooling": "Git + 仓库内结构化 Issue/Milestone 台账（GitHub 的本地离线等效管理工具）",
+  "updated_at": "2026-12-27T19:29:33+08:00",
+  "milestones": [
+    {
+      "id": "M1",
+      "title": "选题、调研、立项与 AI 试用",
+      "taskbook_window": "10.12–10.13",
+      "acceptance": "仓库有初始提交，样例可读，需求有预期结果",
+      "status": "done",
+      "actual": "2026-12-27T19:01:31+08:00"
+    },
+    {
+      "id": "M2",
+      "title": "需求评审、总体与详细设计",
+      "taskbook_window": "10.14–10.15",
+      "acceptance": "两份设计可查，能用样例走通流程",
+      "status": "done",
+      "actual": "2026-12-27T19:04:06+08:00"
+    },
+    {
+      "id": "M3",
+      "title": "实现、集成、测试和修正",
+      "taskbook_window": "10.16–10.21（不含周末）",
+      "acceptance": "核心流程可运行，有改动差异和回归记录",
+      "status": "done",
+      "actual": "2026-12-27T19:27:24+08:00"
+    },
+    {
+      "id": "M4",
+      "title": "发布、复现、报告和答辩",
+      "taskbook_window": "10.22–10.23",
+      "acceptance": "从交付版本复跑成功，能定位证据并现场修改",
+      "status": "done",
+      "actual": "2026-12-27T19:29:33+08:00"
+    }
+  ],
+  "issues": [
+    {
+      "id": "MF-001",
+      "title": "解析任务书，冻结题号04范围、用户、输入输出与验收条件",
+      "milestone": "M1",
+      "priority": "P0",
+      "status": "done",
+      "labels": [
+        "requirements"
+      ],
+      "evidence": "project-management/charter.md; git:b6440f2"
+    },
+    {
+      "id": "MF-002",
+      "title": "盘点本机离线工具链并确定零第三方依赖技术路线",
+      "milestone": "M1",
+      "priority": "P0",
+      "status": "done",
+      "labels": [
+        "architecture",
+        "risk"
+      ],
+      "evidence": "project-management/charter.md; docs/04-AI协作记录.md#DR-01; artifacts/evidence/benchmark_engines.json"
+    },
+    {
+      "id": "MF-003",
+      "title": "编写确定性合成就诊记录生成器与可分享样例",
+      "milestone": "M1",
+      "priority": "P0",
+      "status": "done",
+      "labels": [
+        "data",
+        "feature"
+      ],
+      "evidence": "git:47f5872; medflow/generator.py; data/sample/; tests/test_generator.py"
+    },
+    {
+      "id": "MF-004",
+      "title": "编写需求规格与总体设计文档",
+      "milestone": "M2",
+      "priority": "P0",
+      "status": "done",
+      "labels": [
+        "docs"
+      ],
+      "evidence": "docs/01-总体设计文档.md; git:24dd89e"
+    },
+    {
+      "id": "MF-005",
+      "title": "编写详细设计文档（数据字典、清洗规则、指标口径）",
+      "milestone": "M2",
+      "priority": "P0",
+      "status": "done",
+      "labels": [
+        "docs"
+      ],
+      "evidence": "docs/02-详细设计文档.md; git:24dd89e"
+    },
+    {
+      "id": "MF-006",
+      "title": "实现流式清洗、隔离表与 SQLite 数仓构建",
+      "milestone": "M3",
+      "priority": "P0",
+      "status": "done",
+      "labels": [
+        "etl",
+        "feature"
+      ],
+      "evidence": "git:61cf90c,af9b382; medflow/cleaning.py; medflow/pipeline.py; medflow/sql/marts.sql"
+    },
+    {
+      "id": "MF-007",
+      "title": "实现科室就诊量等分析集市与 CSV/JSON 导出",
+      "milestone": "M3",
+      "priority": "P0",
+      "status": "done",
+      "labels": [
+        "analytics"
+      ],
+      "evidence": "medflow/analytics.py; artifacts/tables/*.csv; artifacts/evidence/data_quality.json"
+    },
+    {
+      "id": "MF-008",
+      "title": "完成关键改动：按业务口径仅统计已完成就诊并增加双口径对账",
+      "milestone": "M3",
+      "priority": "P0",
+      "status": "done",
+      "labels": [
+        "key-change"
+      ],
+      "evidence": "git:2e06b2a; docs/07-关键改动说明.md; docs/evidence/test_record.txt"
+    },
+    {
+      "id": "MF-009",
+      "title": "实现离线自包含 SVG 临床分析看板",
+      "milestone": "M3",
+      "priority": "P1",
+      "status": "done",
+      "labels": [
+        "dashboard",
+        "feature"
+      ],
+      "evidence": "medflow/dashboard.py; medflow/assets/dashboard.css; artifacts/dashboard/index.html; docs/evidence/screenshots/"
+    },
+    {
+      "id": "MF-010",
+      "title": "编写并运行黄金样例、独立对账、端到端测试",
+      "milestone": "M3",
+      "priority": "P0",
+      "status": "done",
+      "labels": [
+        "testing"
+      ],
+      "evidence": "tests/; docs/evidence/test_record.txt (Ran 37 tests, OK)"
+    },
+    {
+      "id": "MF-011",
+      "title": "完成 SQLite 流式与 pandas 内存方案的实测对比",
+      "milestone": "M3",
+      "priority": "P1",
+      "status": "done",
+      "labels": [
+        "experiment",
+        "performance"
+      ],
+      "evidence": "experiments/benchmark_engines.py; artifacts/evidence/benchmark_engines.json"
+    },
+    {
+      "id": "MF-012",
+      "title": "整理两次 AI 协作决策记录与建议验证/变更复测",
+      "milestone": "M4",
+      "priority": "P0",
+      "status": "done",
+      "labels": [
+        "ai-record"
+      ],
+      "evidence": "docs/04-AI协作记录.md; docs/evidence/prediction_before_retest.json; docs/evidence/scaling_retest_before_optimization.json; artifacts/evidence/scaling_retest.json; artifacts/evidence/optimization_retest.json"
+    },
+    {
+      "id": "MF-013",
+      "title": "制作进度看板、运行截图与实训报告（首页附任务书）",
+      "milestone": "M4",
+      "priority": "P0",
+      "status": "done",
+      "labels": [
+        "report",
+        "evidence"
+      ],
+      "evidence": "docs/report/大数据综合实训报告_题号04.docx; docs/report/大数据综合实训报告_题号04.pdf; docs/evidence/screenshots/"
+    },
+    {
+      "id": "MF-014",
+      "title": "从干净状态按 runbook 复跑、核对交付清单并发布 v1.0.0",
+      "milestone": "M4",
+      "priority": "P0",
+      "status": "done",
+      "labels": [
+        "release",
+        "reproducibility"
+      ],
+      "evidence": "git tag v1.0.0; docs/evidence/test_record.txt; artifacts/evidence/run_metrics.json; docs/06-运行说明.md"
+    }
+  ],
+  "status_summary": {
+    "milestones_done": 4,
+    "milestones_total": 4,
+    "issues_done": 14,
+    "issues_total": 14
+  },
+  "note": "实际集中实施于系统时间 2026-12-27；Git 时间戳真实，未回填为任务书10月计划窗口。未使用真实 GitHub，采用 Git+仓库内台账等效离线管理。"
+}

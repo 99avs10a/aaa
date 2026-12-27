@@ -1,0 +1,81 @@
+{
+  "raw_rows": 1000000,
+  "rejected_rows": 27512,
+  "clean_rows": 972488,
+  "completed_rows": 913854,
+  "excluded_non_completed_rows": 58634,
+  "departments_in_data": 12,
+  "reject_rate_pct": 2.7512,
+  "clean_pass_rate_pct": 97.2488,
+  "completion_rate_of_clean_pct": 93.9707,
+  "completed_retention_of_raw_pct": 91.3854,
+  "rejections": [
+    {
+      "code": "E01",
+      "label": "必填字段缺失",
+      "count": 6720,
+      "share_of_raw_pct": 0.672
+    },
+    {
+      "code": "E02",
+      "label": "科室无法映射",
+      "count": 1989,
+      "share_of_raw_pct": 0.1989
+    },
+    {
+      "code": "E03",
+      "label": "日期非法或超出观察窗",
+      "count": 4378,
+      "share_of_raw_pct": 0.4378
+    },
+    {
+      "code": "E04",
+      "label": "时间格式非法",
+      "count": 816,
+      "share_of_raw_pct": 0.0816
+    },
+    {
+      "code": "E05",
+      "label": "就诊类型或状态不在枚举内",
+      "count": 2020,
+      "share_of_raw_pct": 0.202
+    },
+    {
+      "code": "E06",
+      "label": "费用非法或越界",
+      "count": 1543,
+      "share_of_raw_pct": 0.1543
+    },
+    {
+      "code": "E07",
+      "label": "重复就诊号（保留最早有效记录）",
+      "count": 10046,
+      "share_of_raw_pct": 1.0046
+    }
+  ],
+  "soft_quality": {
+    "dept_normalized_rows": 19648,
+    "age_missing_rows": 6028,
+    "age_invalid_rows": 2887,
+    "age_imputed_rows": 8915,
+    "gender_missing_rows": 3905,
+    "gender_invalid_rows": 992,
+    "gender_imputed_rows": 4897,
+    "insurance_missing_rows": 4101,
+    "insurance_invalid_rows": 2064,
+    "insurance_imputed_rows": 6165,
+    "diagnosis_fallback_rows": 0
+  },
+  "clean_status_counts": {
+    "已完成": 913854,
+    "已取消": 24419,
+    "退号": 19567,
+    "未到诊": 14648
+  },
+  "invariants": {
+    "raw_eq_clean_plus_rejected": true,
+    "clean_eq_completed_plus_excluded": true,
+    "sum_rejections_eq_rejected": true,
+    "mart_total_eq_completed": true
+  }
+}

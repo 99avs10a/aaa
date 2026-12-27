@@ -1,0 +1,37 @@
+{
+  "record_type": "pre-registered prediction before changed-condition retest",
+  "recorded_at": "2026-12-27T19:20:00+08:00",
+  "context": "AI 在已实测默认 1,000,000 行（seed=20251012）后，对变更条件作出可证伪的书面预测；先写预测，再运行 experiments/scaling_retest.py。",
+  "baseline_measured": {
+    "rows": 1000000,
+    "seed": 20251012,
+    "generation_seconds": 5.1001,
+    "etl_total_seconds": 25.943,
+    "end_to_end_seconds": 31.6719,
+    "clean_pass_rate_pct": 97.2488,
+    "completed_retention_pct": 91.3854,
+    "completed_rows": 913854,
+    "warehouse_bytes": 211460096,
+    "busiest_department": "呼吸内科",
+    "peak_month": "2025-12"
+  },
+  "changed_condition": "保持 seed=20251012 与版本不变，将 rows 从 1,000,000 改为 2,000,000（规模 ×2）。",
+  "predictions_for_2m": {
+    "generation_seconds_range": [10.0, 11.0],
+    "etl_total_seconds_range": [52.0, 57.0],
+    "end_to_end_seconds_range": [63.0, 69.0],
+    "clean_pass_rate_pct_range": [97.15, 97.35],
+    "completed_retention_pct_range": [91.25, 91.55],
+    "excluded_share_of_clean_pct_range": [5.95, 6.10],
+    "warehouse_mb_range": [415.0, 450.0],
+    "departments": 12,
+    "busiest_department": "呼吸内科",
+    "peak_month": "2025-12",
+    "reasoning": "生成与 ETL 均为线性扫描；同一 RNG 流下 2M 的前 1M 记录应复现基线前缀，注入比例随样本量更接近设定概率。B 树索引与页缓存压力可能使 ETL 略超线性，因此给 52–57 s 区间。"
+  },
+  "scale_curve_predictions": {
+    "250000": {"generation_seconds": [1.1, 1.6], "etl_total_seconds": [5.5, 8.0], "completed_rows_approx": 228000},
+    "500000": {"generation_seconds": [2.3, 2.9], "etl_total_seconds": [12.0, 15.0], "completed_rows_approx": 457000}
+  },
+  "falsification_rule": "若任一核心区间未命中，必须在报告中保留原预测、说明偏差原因，不修改本预测文件。"
+}
